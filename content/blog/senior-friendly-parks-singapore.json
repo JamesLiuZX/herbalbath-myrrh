@@ -1,0 +1,68 @@
+{
+  "slug": "senior-friendly-parks-singapore",
+  "lang": "zh",
+  "title": "适合长辈散步的公园：新加坡疗愈花园和出门小贴士",
+  "description": "想带长辈出门走走？本文介绍国家公园局（NParks）在西海岸、三巴旺、白沙、榜鹅等公园设立的疗愈花园，哪些设施照顾到长辈和轮椅使用者，还有出门前的实用准备。",
+  "date": "2026-11-30",
+  "author": "HerbalBath 编辑部",
+  "cluster": "active-living",
+  "keywords": ["适合长辈 散步 公园", "新加坡 公园 长者", "疗养花园 新加坡", "疗愈花园", "Therapeutic Garden"],
+  "image": null,
+  "body": [
+    { "type": "p", "text": "带长辈散步，最方便的是住家附近的公园和公园连道，走几分钟就到。如果想找一个特别照顾到长辈的地方，可以去国家公园局（NParks）设在公园里的**疗愈花园（Therapeutic Garden）**：路面平坦，多数区域没有梯级，有些还有专为长辈设计的活动区。" },
+    { "type": "p", "text": "这篇文章整理了几个有疗愈花园的公园，NParks资料里提到的设施，还有出门前的小准备。各公园的开放时间、厕所和停车场位置，请以NParks网站的最新资料为准。" },
+    { "type": "h2", "text": "什么是疗愈花园？" },
+    { "type": "p", "text": "疗愈花园是NParks在公园里规划的一片园区，种了可以看、可以闻、可以摸的植物，让人慢慢走、坐下来休息。它们对所有公园使用者开放，不需要报名，也不需要付费入场。" },
+    { "type": "p", "text": "NParks的目标，是在2030年之前，在全岛的公园和花园里设立30个疗愈花园。西海岸公园的疗愈花园是第15个，也就是说，这个计划已经走了一半。" },
+    { "type": "h2", "text": "几个有疗愈花园的公园" },
+    {
+      "type": "table",
+      "head": ["公园", "NParks资料提到的设施"],
+      "rows": [
+        ["西海岸公园（West Coast Park）", "乐龄区有感官步道、可以动手种植的园艺区，以及适合轮椅使用者的运动区"],
+        ["三巴旺公园（Sembawang Park）", "适合轮椅使用者的户外健身站，让长辈安全地活动"],
+        ["白沙公园（Pasir Ris Park）", "可以看海景，设有让长辈活动和交朋友的健身区"],
+        ["榜鹅公园（Punggol Park）", "为长辈和轮椅使用者设计，分为活动区和静态区"],
+        ["裕廊湖花园（Jurong Lake Gardens）", "园区适合轮椅通行"]
+      ]
+    },
+    { "type": "h3", "text": "西海岸公园：有专门的乐龄区" },
+    { "type": "p", "text": "西海岸公园的疗愈花园面积约7,600平方米，位于公园的第2区（Area 2），靠近第2停车场。花园分成乐龄区和儿童区。" },
+    { "type": "p", "text": "根据NParks的介绍，乐龄区有三个主要设施：**感官步道**、**动手种植区**和**适合轮椅使用者的运动区**。设计上特别注重无障碍，大部分区域都没有梯级，推轮椅或用助行器的长辈也方便进出。" },
+    { "type": "h3", "text": "住家附近也可以" },
+    { "type": "p", "text": "不一定要去很远的地方。组屋楼下的小公园、连接各个邻里的公园连道，都适合每天走一走。重点是路平、熟悉、离家近，长辈走累了随时可以回家。" },
+    { "type": "h2", "text": "每个星期走多少才够？" },
+    { "type": "p", "text": "根据新加坡体育活动指南，65岁或以上的长者，每周最好有**150至300分钟**的中等强度活动，例如快走。另外，每周至少3天，做一些加强肌肉和平衡的活动。" },
+    { "type": "p", "text": "不必一次走完。每天散步两三次、每次十来分钟，加起来也算数。刚开始的长辈，可以先从短距离、慢速度开始，再慢慢增加。想了解适合长辈的动作，可以看[5种适合乐龄的温和运动](/blog/gentle-exercises-for-seniors)。" },
+    { "type": "h2", "text": "出门前的准备" },
+    {
+      "type": "ol",
+      "items": [
+        "**避开中午的太阳。** 早上或傍晚比较凉快，也比较舒服。",
+        "**带水。** 走之前喝几口，路上口渴就喝。",
+        "**穿防滑、合脚的鞋。** 年底雨天多，路面湿的时候走慢一点。",
+        "**结伴同行。** 和家人或朋友一起去，有人聊天，也有人照应。",
+        "**带上手机和常用的药。** 把家人的电话设成快速拨号。",
+        "**先查好路线。** 出门前上NParks网站，看看停车场、厕所和有盖走道在哪里。"
+      ]
+    },
+    { "type": "tip", "title": "今天就可以做的一件小事", "text": "今天傍晚，陪长辈到楼下走十分钟。留意他们走得稳不稳、会不会喘。如果长辈有长期病、最近动过手术，或走路时胸闷、头晕，请先问过医生再安排比较长的散步。" },
+    { "type": "h2", "text": "走完回家以后" },
+    { "type": "p", "text": "散步回来，喝点水，坐下来休息一会儿。趁这个时候和长辈聊聊今天看到的花草、遇到的邻居，下次他们会更愿意出门。" },
+    { "type": "product", "text": "如果长辈习惯在散步后按一按肩颈和腿脚，可以考虑 HerbalBath 没药草本能量油：按压几滴，轻轻按摩至吸收，10秒感受温热，100%天然成分。" },
+    { "type": "p", "text": "想让长辈多认识朋友、多参加活动，也可以带他们去住家附近的[乐龄活动中心](/blog/active-ageing-centre-guide)，中心会举办运动和健身课程。" }
+  ],
+  "faq": [
+    { "q": "疗愈花园要收费吗？", "a": "不用。疗愈花园设在公共公园里，对所有公园使用者开放。" },
+    { "q": "坐轮椅的长辈可以去吗？", "a": "可以。NParks的资料提到，西海岸公园的疗愈花园大部分区域都是无障碍的，三巴旺公园和榜鹅公园也有照顾到轮椅使用者的设施。出门前建议先上NParks网站查看路线。" },
+    { "q": "西海岸公园的疗愈花园在哪里？", "a": "在公园的第2区（Area 2），靠近第2停车场。" },
+    { "q": "长辈每天要走多久？", "a": "新加坡体育活动指南建议，65岁或以上的长者每周有150至300分钟的中等强度活动，可以分成每天几次、每次十来分钟。有长期病的长辈请先问医生。" }
+  ],
+  "sources": [
+    { "title": "NParks: Therapeutic Garden at West Coast Park", "url": "https://www.nparks.gov.sg/news/news-detail/nparks-opens-new-therapeutic-garden-at-west-coast-park-with-features-that-cater-to-diverse-range-of-users--including-seniors-and-children-with-special-needs" },
+    { "title": "NParks: Therapeutic garden at Sembawang Park", "url": "https://www.nparks.gov.sg/visit/parks/sembawang-park/amenities/therapeutic-garden" },
+    { "title": "NParks: Therapeutic garden at Pasir Ris Park", "url": "https://www.nparks.gov.sg/visit/parks/pasir-ris-park/amenities/therapeutic-garden" },
+    { "title": "HealthHub: Singapore Physical Activity Guidelines", "url": "https://healthhub.sg/programmes/MoveIt/moveit-singapore-physical-activity-guidelines" }
+  ],
+  "related": ["active-ageing-centre-guide", "gentle-exercises-for-seniors", "hdb-ease-guide"]
+}
