@@ -18,6 +18,13 @@
       "start": "2026-12-08",
       "end": "2026-12-22",
       "banner": { "zh": "冬至团圆，给长辈准备一份心意", "en": "Dongzhi reunion: something thoughtful for your parents" }
+    },
+    {
+      "id": "cny-2027",
+      "kind": "content-only",
+      "start": "2026-12-28",
+      "end": "2027-02-03",
+      "banner": { "zh": "新年孝心礼", "en": "Chinese New Year gifts" }
     }
   ]
 }

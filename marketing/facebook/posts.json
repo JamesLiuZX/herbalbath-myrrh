@@ -36,18 +36,6 @@
       ]
     },
     {
-      "id": "2026-11-04-scam-ads",
-      "publishAt": "2026-11-04 20:00",
-      "lang": "zh",
-      "pillar": "protection",
-      "text": "⚠️ 请转告家里的长辈：警方提醒，有骗子在Facebook和TikTok上投放“乐龄活动”广告，邀请长辈加入“退休人士群组”，再通过WhatsApp要求安装一个APK应用程序。这其实是恶意软件，会偷偷删除Singpass、ScamShield等应用。接着，又有人冒充律政部或警察部队反诈骗中心的官员，要求转账或交出手机。\n\n记住三件事：\n• 不要安装来历不明的APK或应用程序\n• 政府官员不会在电话里要求您转账，或索取银行登录资料\n• 不确定时，打ScamShield热线1799（24小时）\n\n也说明一下：HerbalBath 绝不会要求您安装任何应用程序，也不会索取Singpass或银行登录资料。\n\n#防骗 #ScamShield",
-      "link": "https://ask.gov.sg/scamshield/questions/cmqrqgzef001c4401gkqh1dqs",
-      "sources": [
-        "scamshield-senior-activity-ads",
-        "scamshield-1799"
-      ]
-    },
-    {
       "id": "2026-11-07-bundle",
       "publishAt": "2026-11-07 09:00",
       "lang": "zh",
@@ -311,6 +299,19 @@
       "link": "https://www.aic.sg/Financial-Assistance/Home-Caregiving-Grant",
       "sources": [
         "aic-hcg"
+      ],
+      "by": "autopilot"
+    },
+    {
+      "id": "2027-01-27-protection-facebook-tiktok-whatsapp",
+      "publishAt": "2027-01-27 20:00",
+      "lang": "zh",
+      "pillar": "protection",
+      "text": "⚠️ 请转告家里的长辈：警方提醒，有骗子在Facebook和TikTok上投放“乐龄活动”广告，邀请长辈加入“退休人士群组”，再通过WhatsApp要求安装一个APK应用程序。这其实是恶意软件，会偷偷删除Singpass、ScamShield等应用。接着，又有人冒充律政部或警察部队反诈骗中心的官员，要求转账或交出手机。\n\n记住三件事：\n• 不要安装来历不明的APK或应用程序\n• 政府官员不会在电话里要求您转账，或索取银行登录资料\n• 不确定时，打ScamShield热线1799（24小时）\n\n也说明一下：HerbalBath 绝不会要求您安装任何应用程序，也不会索取Singpass或银行登录资料。\n\n#防骗 #ScamShield",
+      "link": "https://ask.gov.sg/scamshield/questions/cmqrqgzef001c4401gkqh1dqs",
+      "sources": [
+        "scamshield-senior-activity-ads",
+        "scamshield-1799"
       ],
       "by": "autopilot"
     }
