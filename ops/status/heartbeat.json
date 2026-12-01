@@ -1,7 +1,7 @@
 {
   "note": "Written by the operator at the end of every run (ops/OPERATOR.md). Public file: counts and dates only, never names, addresses or email text. .github/workflows/heartbeat.yml fails if lastRun is more than 9 days old.",
-  "lastRun": "2026-11-30T23:14:36Z",
-  "shift": "calendar",
+  "lastRun": "2026-12-01T23:14:59Z",
+  "shift": "trade",
   "paused": false,
   "engines": {
     "site": "live",
@@ -10,7 +10,7 @@
     "social": "waiting: publisher not built, publishing key",
     "media": "waiting: fal key"
   },
-  "runwayDays": 32,
+  "runwayDays": 31,
   "counts": {
     "postsScheduled": 22,
     "articlesPublished": 6,
@@ -18,9 +18,9 @@
     "media": {
       "queued": 2
     },
-    "leads": 4,
+    "leads": 6,
     "emails": {
-      "pending": 4
+      "pending": 6
     },
     "campaignsUpcoming": 2,
     "decks": 2,
@@ -29,6 +29,6 @@
   },
   "privateStore": "attached",
   "needsJames": [
-    "Open the Control Room: 4 trade emails to approve, 5 decisions, 5 setup steps (about 75 minutes of setup in all, partly estimated)"
+    "Open the Control Room: 6 trade emails to approve, 5 decisions, 5 setup steps (about 75 minutes of setup in all, partly estimated)"
   ]
 }
