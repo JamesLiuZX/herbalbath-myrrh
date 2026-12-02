@@ -126,6 +126,8 @@ marked (interactive) are for a session James is in; skip them.
       `ops/knowledge/playbook.md` marks "review before launch".
 - [ ] First 40 researched leads for the CNY segments.
 - [ ] The four articles that were due between 26 Oct and 16 Nov in `content/calendar.json`.
+      Part done 3 Dec 2026: `senior-scam-protection-guide` is live. Three remain; the helper
+      massage guide needs a source for the routine itself before it can be written.
 
 ## James's decisions (queue them with evidence; never decide them)
 
