@@ -128,6 +128,8 @@ marked (interactive) are for a session James is in; skip them.
 - [ ] The four articles that were due between 26 Oct and 16 Nov in `content/calendar.json`.
       Part done 3 Dec 2026: `senior-scam-protection-guide` is live. Three remain; the helper
       massage guide needs a source for the routine itself before it can be written.
+      4 Dec 2026: `hospital-discharge-home-checklist` and `stretches-after-minding-grandchildren`
+      are live. Only the helper massage guide remains.
 
 ## James's decisions (queue them with evidence; never decide them)
 
