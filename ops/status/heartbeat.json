@@ -1,7 +1,7 @@
 {
   "note": "Written by the operator at the end of every run (ops/OPERATOR.md). Public file: counts and dates only, never names, addresses or email text. .github/workflows/heartbeat.yml fails if lastRun is more than 9 days old.",
-  "lastRun": "2026-12-04T23:14:27Z",
-  "shift": "brief",
+  "lastRun": "2026-12-05T23:14:13Z",
+  "shift": "health",
   "paused": false,
   "engines": {
     "site": "live",
@@ -10,9 +10,9 @@
     "social": "waiting: publisher not built, publishing key",
     "media": "waiting: fal key"
   },
-  "runwayDays": 28,
+  "runwayDays": 27,
   "counts": {
-    "postsScheduled": 21,
+    "postsScheduled": 20,
     "articlesPublished": 9,
     "articlesOverdue": 1,
     "media": {
