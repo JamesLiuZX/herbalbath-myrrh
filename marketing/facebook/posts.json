@@ -24,18 +24,6 @@
       ]
     },
     {
-      "id": "2026-11-02-discharge",
-      "publishAt": "2026-11-02 08:30",
-      "lang": "zh",
-      "pillar": "article",
-      "text": "长辈出院回家的第一个星期，家人往往手忙脚乱。我们整理了一份清单：出院前要问医生的问题、药物和复诊日期、家里怎么布置（扶手、防滑、通道），还有照顾者自己也要记得休息。\n\n文章也介绍了乐龄易（EASE）和居家照护津贴（Home Caregiving Grant）的资格要点。\n\n#照顾长辈 #出院",
-      "link": "https://herbalbathsg.com/blog/hospital-discharge-home-checklist",
-      "sources": [
-        "aic-hcg",
-        "hdb-ease"
-      ]
-    },
-    {
       "id": "2026-11-07-bundle",
       "publishAt": "2026-11-07 09:00",
       "lang": "zh",
@@ -60,17 +48,6 @@
       "link": "https://www.nparks.gov.sg/news/news-detail/nparks-opens-new-therapeutic-garden-at-west-coast-park-with-features-that-cater-to-diverse-range-of-users--including-seniors-and-children-with-special-needs",
       "sources": [
         "nparks-west-coast-tg"
-      ]
-    },
-    {
-      "id": "2026-11-16-scam-guide",
-      "publishAt": "2026-11-16 08:30",
-      "lang": "zh",
-      "pillar": "article",
-      "text": "骗子的手法一直在变：冒充政府官员、假的“乐龄活动”广告、要求安装APK……\n\n我们整理了一份给长辈和家人的防骗指南：常见的手法、怎么分辨，还有不确定时该找谁（ScamShield热线1799）。值得转发到家庭群组。\n\n#防骗",
-      "link": "https://herbalbathsg.com/blog/senior-scam-protection-guide",
-      "sources": [
-        "scamshield-1799"
       ]
     },
     {
@@ -312,6 +289,31 @@
       "sources": [
         "scamshield-senior-activity-ads",
         "scamshield-1799"
+      ],
+      "by": "autopilot"
+    },
+    {
+      "id": "2027-01-30-article-apk-scamshield-1799",
+      "publishAt": "2027-01-30 09:00",
+      "lang": "zh",
+      "pillar": "article",
+      "text": "骗子的手法一直在变：冒充政府官员、假的“乐龄活动”广告、要求安装APK……\n\n我们整理了一份给长辈和家人的防骗指南：常见的手法、怎么分辨，还有不确定时该找谁（ScamShield热线1799）。值得转发到家庭群组。\n\n#防骗",
+      "link": "https://herbalbathsg.com/blog/senior-scam-protection-guide",
+      "sources": [
+        "scamshield-1799"
+      ],
+      "by": "autopilot"
+    },
+    {
+      "id": "2027-02-03-article-ease-home-caregiving",
+      "publishAt": "2027-02-03 20:00",
+      "lang": "zh",
+      "pillar": "article",
+      "text": "长辈出院回家的第一个星期，家人往往手忙脚乱。我们整理了一份清单：出院前要问医生的问题、药物和复诊日期、家里怎么布置（扶手、防滑、通道），还有照顾者自己也要记得休息。\n\n文章也介绍了乐龄易（EASE）和居家照护津贴（Home Caregiving Grant）的资格要点。\n\n#照顾长辈 #出院",
+      "link": "https://herbalbathsg.com/blog/hospital-discharge-home-checklist",
+      "sources": [
+        "aic-hcg",
+        "hdb-ease"
       ],
       "by": "autopilot"
     }
