@@ -1,7 +1,7 @@
 {
   "note": "Written by the operator at the end of every run (ops/OPERATOR.md). Public file: counts and dates only, never names, addresses or email text. .github/workflows/heartbeat.yml fails if lastRun is more than 9 days old.",
-  "lastRun": "2026-12-09T23:13:54Z",
-  "shift": "measure",
+  "lastRun": "2026-12-12T23:14:26Z",
+  "shift": "health (with the late Saturday brief)",
   "paused": false,
   "engines": {
     "site": "live",
@@ -10,9 +10,9 @@
     "social": "waiting: publisher not built, publishing key",
     "media": "waiting: fal key"
   },
-  "runwayDays": 23,
+  "runwayDays": 20,
   "counts": {
-    "postsScheduled": 20,
+    "postsScheduled": 19,
     "articlesPublished": 10,
     "articlesOverdue": 1,
     "media": {
@@ -30,6 +30,11 @@
   },
   "privateStore": "attached",
   "needsJames": [
-    "Open the Control Room: 6 trade emails to approve, 5 decisions, 5 setup steps (about 75 minutes of setup in all, partly estimated). Nothing there has been answered since 28 Nov."
+    "Open the Control Room: 6 trade emails to approve, 5 decisions, 5 setup steps (about 75 minutes of setup in all, partly estimated). Nothing there has been answered since 28 Nov.",
+    "The scheduled runs of 11 and 12 Dec did not reach the session until 13 Dec; if this repeats, check the scheduled task."
+  ],
+  "missedRuns": [
+    "2026-12-11",
+    "2026-12-12"
   ]
 }
