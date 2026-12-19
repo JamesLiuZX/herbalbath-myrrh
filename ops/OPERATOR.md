@@ -105,8 +105,14 @@ marked (interactive) are for a session James is in; skip them.
       social and media get one when their scripts exist).
 - [ ] `scripts/social/publish.mjs`: publish and schedule through the publishing API, record
       what was scheduled, dry-run without a key. Tests with an injected fetch.
-      Skipped 24 Nov 2026: no file names the publishing API. Waiting on James to say which
-      service he connected (or will connect); the operator must not guess one.
+      Skipped 24 Nov 2026: no file named the publishing API.
+      Answered 20 Dec 2026 by the session that wrote this runbook: the plan James approved on
+      22 Nov 2026 names Zernio (zernio.com, formerly Late) as the publishing service, with
+      Upload-Post as the runner-up if Zernio's API cannot do the job. Build against Zernio's
+      published API documentation; keep the service behind one small module so it can be
+      swapped. It stays in dry-run until James connects his accounts and saves a key
+      (Control Room setup step 3). This item does not touch the live site, so it need not
+      wait for an outage to end.
 - [x] `scripts/ops/send-outbox.mjs`: send approved emails through Resend with the daily cap,
       reusing `sendViaResend` from `scripts/ops/send-emails.mjs` and the private store. Landed 24 Nov 2026.
 - [ ] Re-date the 35 written Facebook posts in `marketing/facebook/posts.json` that are now in
