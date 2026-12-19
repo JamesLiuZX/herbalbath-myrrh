@@ -7,7 +7,7 @@ import os from "node:os"
 import path from "node:path"
 import { loadConfig } from "../../scripts/ops/lib/config.mjs"
 import { PlainStore, StoreError } from "../../scripts/ops/lib/plain-store.mjs"
-import { heartbeatProblem, MAX_SILENT_DAYS } from "../../scripts/ops/heartbeat-check.mjs"
+import { heartbeatProblem, MAX_SILENT_DAYS, probeSite, siteProblem } from "../../scripts/ops/heartbeat-check.mjs"
 import { operatorContext, runTool } from "../../scripts/ops/tool.mjs"
 
 const tmp = () => mkdtempSync(path.join(os.tmpdir(), "operator-test-"))
@@ -64,4 +64,25 @@ test("the committed heartbeat and autonomy files are well formed", () => {
   assert.equal(config.runtime, "claude-session")
   assert.ok(["review", "auto"].includes(config.actions.emails))
   assert.ok(config.limits.emailsPerDay <= 5, "the daily email cap never rises above 5 without a deliberate edit here")
+})
+
+test("the shop check goes red for anything but a 200, and names a Vercel block for what it is", async () => {
+  assert.equal(siteProblem("https://herbalbathsg.com/", { status: 200 }), null)
+  assert.match(siteProblem("https://herbalbathsg.com/", { status: 451, vercelError: "DEPLOYMENT_DISABLED" }), /HTTP 451 \(DEPLOYMENT_DISABLED\): Vercel has disabled the project/)
+  assert.match(siteProblem("https://herbalbathsg.com/pay", { status: 503 }), /returns HTTP 503\.$/)
+  assert.match(siteProblem("https://herbalbathsg.com/", { error: "TimeoutError" }), /could not be reached \(TimeoutError\)/)
+
+  const reply = (status, vercelError) => ({ status, headers: { get: (h) => (h === "x-vercel-error" ? (vercelError ?? null) : null) } })
+  const up = async () => reply(200)
+  assert.deepEqual(await probeSite(["https://a/", "https://a/pay"], { fetchImpl: up, retryMs: 0 }), [])
+
+  let calls = 0
+  const blocked = async () => (calls++, reply(451, "DEPLOYMENT_DISABLED"))
+  const problems = await probeSite(["https://a/"], { fetchImpl: blocked, retryMs: 0 })
+  assert.equal(problems.length, 1)
+  assert.equal(calls, 2, "a failure is tried once more before it counts")
+
+  let n = 0
+  const flaky = async () => (n++ === 0 ? Promise.reject(new Error("reset")) : reply(200))
+  assert.deepEqual(await probeSite(["https://a/"], { fetchImpl: flaky, retryMs: 0 }), [])
 })

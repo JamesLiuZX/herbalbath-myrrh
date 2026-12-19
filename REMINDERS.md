@@ -15,6 +15,14 @@ for periodic nudges, not the full picture.
 
 ## Time-critical
 
+- **NOW — herbalbathsg.com is down, and has been since 16 Dec 2026.** The
+  homepage and `/pay` return Vercel HTTP 451 `DEPLOYMENT_DISABLED` ("This
+  content has been blocked for legal reasons"): Vercel has disabled the project
+  `v0-herbalbathsg-redesign`. Customers cannot open the shop or pay. Shopee and
+  WhatsApp orders are not affected. Only James can fix it: open the Vercel
+  dashboard and Vercel's emails from 15 to 16 Dec for the reason, then answer
+  Vercel. Say this first, at every check-in, until the site answers again.
+  Remove this item when it does.
 - **~17 Aug 2026 — confirm the 随身装 (20–30ml travel-size) order is placed.**
   8–12 week lead time. It gates the 重阳 goodie-bag plan below. If this
   hasn't happened yet, it's the single most time-critical item here — ask
@@ -109,3 +117,5 @@ for periodic nudges, not the full picture.
   marketing team (ops/); added its setup item.
 - 22 Nov 2026 — the operator replaces Autopilot's GitHub Actions schedules (which had
   never run); promotions calendar, compliant offer wording and order capture.
+- 20 Dec 2026 — the site has been down since 16 Dec (Vercel 451); added as the first
+  time-critical item. The heartbeat workflow now also checks the live shop.

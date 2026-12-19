@@ -1,12 +1,16 @@
-# Watches the watcher. The operator session (ops/OPERATOR.md) writes
-# ops/status/heartbeat.json at the end of every run. If that file goes stale,
-# this job fails and GitHub emails the repository owner. A dead operator can
-# no longer look like a quiet week. Needs no secrets.
-name: Operator heartbeat
+# Two alarms, no secrets. When either trips, this job fails and GitHub emails
+# the repository owner.
+#  1. The operator session (ops/OPERATOR.md) writes ops/status/heartbeat.json
+#     at the end of every run. If that file goes stale, the operator has died.
+#  2. The live shop (herbalbathsg.com and /pay) must answer 200. It is fetched
+#     from here, so this alarm works even when the operator is the thing that
+#     is wrong, or when its phone pushes go unread.
+name: Operator heartbeat and shop check
 
 on:
   schedule:
     - cron: "37 3 * * *" # daily 11:37 SGT
+    - cron: "37 15 * * *" # daily 23:37 SGT
   workflow_dispatch:
 
 permissions:
@@ -21,4 +25,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/ops/heartbeat-check.mjs
+      - run: node scripts/ops/heartbeat-check.mjs --probe
