@@ -1,7 +1,7 @@
 {
   "note": "Written by the operator at the end of every run (ops/OPERATOR.md). Public file: counts and dates only, never names, addresses or email text. .github/workflows/heartbeat.yml fails if lastRun is more than 9 days old.",
-  "lastRun": "2026-12-20T23:14:56Z",
-  "shift": "produce",
+  "lastRun": "2026-12-21T23:14:31Z",
+  "shift": "calendar",
   "paused": false,
   "engines": {
     "site": "failing: HTTP 451",
@@ -10,9 +10,9 @@
     "social": "waiting: publisher not built, publishing key",
     "media": "waiting: fal key"
   },
-  "runwayDays": 26,
+  "runwayDays": 25,
   "counts": {
-    "postsScheduled": 20,
+    "postsScheduled": 19,
     "articlesPublished": 12,
     "articlesOverdue": 1,
     "media": {
@@ -30,7 +30,7 @@
   },
   "privateStore": "attached",
   "needsJames": [
-    "THE SITE IS DOWN, sixth day: herbalbathsg.com and /pay return Vercel 451 DEPLOYMENT_DISABLED (since 16 Dec). Check the Vercel dashboard and Vercel's emails.",
+    "THE SITE IS DOWN since 16 Dec: herbalbathsg.com and /pay return Vercel 451 DEPLOYMENT_DISABLED (still so on 22 Dec 07:14 SGT). Check the Vercel dashboard and Vercel's emails.",
     "Open the Control Room: 6 trade emails to approve, 5 decisions, 5 setup steps (about 75 minutes of setup in all, partly estimated). Nothing there has been answered since 28 Nov."
   ]
 }
