@@ -13,7 +13,7 @@ public, so it holds no customer, partner or sales details.
 2. **Connect the accounts, once, about 20 minutes.** Buffer (free plan) with TikTok and the Facebook
    Page, then Buffer in Claude's connectors. From then on the daily calendar posts itself.
    Ask: "Is Buffer connected?" If not by 4 Jan 2027, say that the Chinese New Year run is lost.
-3. **The website is down, since 16 Dec 2026** (Vercel, HTTP 451, "blocked for legal reasons").
+3. **The website is down, since 15 Dec 2026** (Vercel, HTTP 451, "blocked for legal reasons").
    Shopee and WhatsApp are not affected. Only James can appeal. Remove this when the site answers.
    Before it comes back, the homepage and FAQ wording needs a check against HSA's advertising rules.
    That wording is James's decision: ask, do not fix.

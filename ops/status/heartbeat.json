@@ -30,7 +30,7 @@
   },
   "privateStore": "attached",
   "needsJames": [
-    "The shop is still down (Vercel 451 since 16 Dec 2026).",
+    "The shop is still down (Vercel 451 since 15 Dec 2026).",
     "REMINDERS.md has the short list."
   ],
   "pausedNote": "James switched the daily operator off on 22 Dec 2026. The smaller job in ops/OPERATOR.md starts when he has connected Buffer and said yes. While this is true, only the shop check can fail the workflow."
