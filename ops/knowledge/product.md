@@ -2,13 +2,13 @@
 
 The single source of truth for every Autopilot agent (and for anyone writing about HerbalBath). Agents read this file at the start of every run. **If a fact isn't here, an agent doesn't state it.** Each fact says where it comes from; anything marked **unconfirmed** is never stated as fact in public copy.
 
-Last reviewed: 22 Nov 2026. To change a fact, edit this file. The operator (ops/OPERATOR.md) follows it from its next run.
+Last reviewed: 23 Dec 2026. To change a fact, edit this file. The operator (ops/OPERATOR.md) follows it from its next run.
 
 ## The company
 
 - **Brand:** HerbalBath; Chinese name **草本沐** (on the logo). Website herbalbathsg.com.
 - **Company:** HERBALBATH PTE. LTD., UEN 202115082R (the PayNow payee, `app/lib/paynow.ts`). The box artwork prints "HerbalBath SG Pte Ltd, 60 Paya Lebar Road #06-33, Paya Lebar Square, Singapore 409051"; the postal code matches the PayNow record. Payments go to an Aspire business account via PayNow.
-- **Contact:** WhatsApp / phone **8426 1225** (+65 8426 1225), email hello@herbalbathsg.com.
+- **Contact:** WhatsApp / phone **8426 1225** (+65 8426 1225). The address hello@herbalbathsg.com is printed on the site, but the domain has no mail server record, so mail to it will probably bounce: do not give it out.
 - **Where it's sold:** herbalbathsg.com/pay (PayNow, amount and reference filled in), WhatsApp orders, cash on delivery by arrangement, and Shopee ([listing](https://shopee.sg/Myrrh-Soreness-Muscle-Relief-Spray-Herbalbath-Singapore-i.177895131.41413960917)). The site also shows Carousell, TikTok Shop and Facebook logos: unconfirmed which of those are live stores.
 
 ## The product as sold now
@@ -18,7 +18,7 @@ From the current packaging (Shopee listing images, Oct 2026):
 - **Name on the box:** **Myrrh Herbal Energy Oil**, Chinese **没药草本能量油**. 55 ml.
 - **Look:** a red-and-gold box with a gold teardrop logo (草本沐 HERBAL BATH) and a photo of myrrh resin. Inside is an amber glass bottle with a tall gold cap and a gold-on-maroon label (MYRRH HERBAL ENERGY OIL, 没药草本能量油, 55ml).
 - **Box text:** "SOOTHES: Muscle Strain · Joint Discomfort · Sore Knee & Heels · Lower Back Tension · Stiff Neck & Shoulder". That's packaging wording; our own copy doesn't repeat it as a claim (see Claims).
-- **Ingredients we can name:** the ingredient artwork for the 55 ml bottle (Drive, Jan 2026) lists fifteen: olive fruit oil 橄榄果油, myrrh 没药, frankincense 乳香, safflower 红花, angelica root 当归根, chuanxiong rhizome 川芎, ginger root 姜根, thyme 麝香草, peppermint 薄荷, dragon's blood 麒麟竭, rhodiola 红景天, atractylodes root 白术根, baikal skullcap 黄芩, notoginseng root 三七根, lithospermum root 紫草根. Name them as ingredients only; never say what any of them does. Safe summary: 多达15味中草药 / up to 15 Chinese herbs.
+- **Ingredients we can name:** the ingredient artwork for the 55 ml bottle (Drive, Jan 2026) lists fifteen: olive fruit oil 橄榄果油, myrrh 没药, frankincense 乳香, safflower 红花, angelica root 当归根, chuanxiong rhizome 川芎, ginger root 姜根, thyme 麝香草, peppermint 薄荷, dragon's blood 麒麟竭, rhodiola 红景天, atractylodes root 白术根, baikal skullcap 黄芩, notoginseng root 三七根, lithospermum root 紫草根. The box lists a different set and says 18. **Until the maker's signed formula settles it, do not state a number of herbs or a base oil in new copy.** Name an ingredient only as an ingredient; never say what it does.
 - **Sensation:** a warm feeling within about 10 seconds (approved claim: 10秒感受温热). The Shopee listing calls it a strong heat sensation (热感强烈).
 - **Made:** the ad creative carries a "Formulated in Singapore / Singapore brand" seal. Safe to say 新加坡品牌 / a Singapore brand.
 
@@ -70,7 +70,11 @@ The hard rules are in `content/rules.json`; `scripts/content/lib.mjs` (`claimPro
   - "since 2016 / 8 years".
 
   The site still shows them. SEO.md, decisions 1–4.
-- **Regulatory status:** HSA's page on advertising medicinal products names medicated oils and balms: an advertisement with medicinal claims needs a permit, and so does a sales promotion (S$111 each, valid one year). "Advertisements with no medicinal claims do not need prior permit approval", which is why everything the operator writes is claim-free. No permit is held yet (`permit` in `content/promotions.json` is empty). Material aimed only at people who sell the product in their trade is treated differently (GROWTH.md §3), which is why `/trade` is noindex. Trade emails can link `/trade`; consumer content never makes medicinal claims.
+- **Regulatory status (corrected 23 Dec 2026):** every public advertisement of a medicated oil needs an HSA permit first, **whether or not it makes a health claim**. A page or listing on the internet counts as an advertisement. This file used to say claim-free advertisements were exempt; HSA's page says that only about raw medicinal herbs, not oils and balms. So nothing that names, shows, prices or links to the oil is posted until `adPermit` in `content/promotions.json` is filled in, and `marketing/queue.mjs`, `add_post` and the Facebook scheduler all refuse it.
+  - Fees: S$222 for a still advertisement in its first year, S$331 for a video, S$222 more for a sales-promotion permit (needed for the set of 4 or any discount). About 14 working days. One year.
+  - Brand content is not held: the daily calendar, riddles, festivals and public information, with the name 草本沐 and the logo but no product, price or link to buy.
+  - Material sent only to businesses that sell such products is exempt. `/trade` is noindex for that reason.
+  - The permit file and the draft advertisement are in the private store, `herbalbath/permit/`.
 
 ## Proof we can use
 
@@ -99,7 +103,7 @@ Agents must not guess these. Ask in the weekly report until they're answered, th
 1. Is the 55 ml Herbal Energy Oil applied as a spray, a roll-on or drops? Is the 60 ml spray discontinued?
 2. Should the site switch its product name from 没药喷雾 to 没药草本能量油?
 3. Which customer number is true (15,000+ or 30,000+)? Is the 4.9-star rating backed by reviews? Was the brand founded in 2016?
-4. HSA classification: started? Result?
+4. The maker's signed formula (private store, `herbalbath/permit/README.md`).
 5. Are Carousell, TikTok Shop and a Facebook store live?
 6. The 随身装 travel size and the 孝心礼盒 CNY gift box: ordered? Prices?
 7. Wholesale prices in growth-config: confirmed against landed cost?

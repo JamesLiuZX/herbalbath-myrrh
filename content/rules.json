@@ -28,6 +28,14 @@
     "zh": ["没药喷雾", "HerbalBath", "喷雾", "能量油", "草本沐"],
     "en": ["HerbalBath", "Myrrh Spray", "the spray", "Herbal Energy Oil"]
   },
+  "permit": {
+    "note": "HSA needs a permit before ANY public advertisement of a medicated oil or balm, even one that makes no health claim (read on hsa.gov.sg, 23 Dec 2026). So a public post that names, shows, prices or links to the product is held until content/promotions.json records an advertising permit (adPermit). Posts about the brand, the calendar, festivals and public information are not held.",
+    "words": {
+      "zh": ["没药", "能量油", "喷雾", "S$39", "S$72", "S$117", "包邮", "PayNow"],
+      "en": ["myrrh", "energy oil", "spray", "S$39", "S$72", "S$117", "PayNow"]
+    },
+    "links": ["herbalbathsg.com", "shopee.sg", "lazada.sg", "wa.me", "tiktok.com"]
+  },
   "healthClusters": ["knee", "back", "joints", "exercise", "diet", "sleep", "caregiving", "home-safety"],
   "minSources": { "health": 2, "other": 0 },
   "length": { "zhMinChars": 900, "enMinWords": 600, "titleMax": { "zh": 34, "en": 70 }, "descriptionRange": { "zh": [50, 100], "en": [110, 175] } },

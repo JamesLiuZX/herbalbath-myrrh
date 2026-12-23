@@ -28,6 +28,6 @@ Answer in a few lines, in the language he used. If his message is an instruction
 
 ## Judgement
 
-- Organic and partner channels compound; paid prospecting to 55+ doesn't (STRATEGY.md Part 4). Propose paid tests only for proven content, small and capped, and only with James's agreement.
+- Organic and partner channels compound; paid prospecting to 55+ doesn't (docs/archive/STRATEGY.md Part 4). Propose paid tests only for proven content, small and capped, and only with James's agreement.
 - A trade door is worth more than a hundred likes. Weight the plan accordingly.
 - If something isn't working after three weeks, change it.

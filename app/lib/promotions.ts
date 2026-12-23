@@ -39,6 +39,8 @@ export interface Campaign {
 
 export interface PromotionsData {
   permit: { number: string; validUntil: string }
+  /** HSA's advertising permit. Until it is set, posts about the product are held (scripts/content/lib.mjs). */
+  adPermit?: { number: string; validUntil: string }
   floorPerBottle: number
   maxDiscountPct: number
   evergreen: { listPrice?: number; packages: PromoPackage[] }
@@ -148,6 +150,9 @@ export function validatePromotions(data: PromotionsData): string[] {
   const permit = data.permit ?? { number: "", validUntil: "" }
   if (!!permit.number !== !!permit.validUntil) errors.push("permit needs both number and validUntil, or neither")
   if (permit.validUntil && !Number.isFinite(sgDayStartMs(permit.validUntil))) errors.push(`permit.validUntil "${permit.validUntil}" isn't a real date`)
+  const ad = data.adPermit ?? { number: "", validUntil: "" }
+  if (!!ad.number !== !!ad.validUntil) errors.push("adPermit needs both number and validUntil, or neither")
+  if (ad.validUntil && !Number.isFinite(sgDayStartMs(ad.validUntil))) errors.push(`adPermit.validUntil "${ad.validUntil}" isn't a real date`)
 
   const evergreen = data.evergreen?.packages ?? []
   const single = evergreen.find((p) => p.bottles === 1 && !p.requiresPermit)

@@ -1,6 +1,6 @@
 # HerbalBath SEO: audit, strategy and the content engine
 
-Written 17 Oct 2026. Covers herbalbathsg.com as it stood on `main` (ed301c9) and what changed in the pull request that added this file. Companion files: [`content/WRITING.md`](./content/WRITING.md) (how articles are written), [`content/calendar.json`](./content/calendar.json) (what gets written when), [`STRATEGY.md`](./STRATEGY.md) §2.3 (why Chinese first).
+Written 17 Oct 2026. Covers herbalbathsg.com as it stood on `main` (ed301c9) and what changed in the pull request that added this file. Companion files: [`content/WRITING.md`](./content/WRITING.md) (how articles are written), [`content/calendar.json`](./content/calendar.json) (what gets written when), [`STRATEGY.md`](./docs/archive/STRATEGY.md) §2.3 (why Chinese first).
 
 ## At a glance
 
@@ -45,7 +45,7 @@ The report graded the homepage B- (on-page A-, links F, usability B+, performanc
 
 Left for James, outside the code:
 
-- **Email records (DNS at Porkbun).** No SPF and no DMARC, so mail claiming to be from herbalbathsg.com is easy to spoof, and outreach email lands in spam more often. Add Resend's records when setting it up (ops/README.md §4), plus `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:hello@herbalbathsg.com`. Tighten to `p=quarantine` after a few clean weeks.
+- **Email records (DNS at Porkbun).** No SPF and no DMARC, so mail claiming to be from herbalbathsg.com is easy to spoof, and outreach email lands in spam more often. Add Resend's records when setting it up (docs/archive/AUTOPILOT.md §4), plus `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:hello@herbalbathsg.com`. Tighten to `p=quarantine` after a few clean weeks.
 - **One redirect hop instead of two.** The report measured a redirect chain on the way in (0.6 s on mobile). In Vercel → Project → Settings → Domains, make `herbalbathsg.com` the primary domain and set `www.herbalbathsg.com` to redirect straight to it. If GitHub Pages is switched on for this repository (it has a CNAME file), turn it off so only Vercel answers.
 - **Backlinks.** 85 links, almost all from link-farm domains. Google ignores those; don't buy more, and don't file a disavow unless Search Console shows a manual action. Real links come from the trade partners (each stockist page can link the site), Singapore directories, community and clan-association newsletters around 重阳 and CNY, and Chinese-language media.
 - **Social profiles.** No Facebook, Instagram or YouTube links yet. Once the Facebook Page exists, add its URL to `SOCIAL_PROFILES` (below).

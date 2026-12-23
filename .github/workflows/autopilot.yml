@@ -1,4 +1,4 @@
-# Autopilot: the API-key version of the AI marketing team (ops/README.md).
+# Autopilot: the API-key version of the AI marketing team (docs/archive/AUTOPILOT.md).
 # Its schedules were removed on 22 Nov 2026: the secrets it needs were never
 # set, so every scheduled run did nothing and reported success. The team now runs
 # as one scheduled Claude session (ops/OPERATOR.md). This workflow still runs
@@ -79,7 +79,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ] || [ -z "$OPS_DATA_KEY" ]; then
-            echo "Autopilot isn't set up yet: add the ANTHROPIC_API_KEY and OPS_DATA_KEY secrets (ops/README.md)."
+            echo "Autopilot isn't set up yet: add the ANTHROPIC_API_KEY and OPS_DATA_KEY secrets (docs/archive/AUTOPILOT.md)."
             exit 0
           fi
           if [ -n "$TASK" ]; then

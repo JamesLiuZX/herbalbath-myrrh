@@ -100,6 +100,7 @@ test("the validator refuses the edits that would cost money", () => {
   assert.match(broken((d) => (d.evergreen.packages[1].id = "single")), /used twice/)
   assert.match(broken((d) => (d.evergreen.packages[1].default = true)), /exactly one/)
   assert.match(broken((d) => (d.permit.number = "SP-1")), /both number and validUntil/)
+  assert.match(broken((d) => (d.adPermit = { number: "MAHP1", validUntil: "" })), /adPermit needs both/)
   assert.match(broken((d) => d.campaigns.push({ ...cny, end: "2026-12-01" })), /ends before it starts/)
   assert.match(broken((d) => d.campaigns.push({ ...cny, start: "2026-02-30" })), /real dates/)
   assert.match(broken((d) => d.campaigns.push(cny, { ...cny, id: "other", start: "2027-02-03", end: "2027-02-10" })), /overlap/)

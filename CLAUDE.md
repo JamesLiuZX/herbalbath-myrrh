@@ -1,8 +1,8 @@
 # Working in this repo
 
-HerbalBath (草本沐), herbalbathsg.com: the Singapore storefront and the marketing system behind it. Next.js with pnpm. What runs the business side is linked from `README.md`: `ops/README.md` (Autopilot, the AI marketing team), `SEO.md`, `GROWTH.md`, `STRATEGY.md`. The dated items and the decisions still waiting on James are in `REMINDERS.md`.
+HerbalBath (草本沐), herbalbathsg.com: the Singapore storefront and the marketing system behind it. Next.js with pnpm. The plan and its numbers are in one place, `herbalbath/README.md` in the private `JamesLiuZX/command` repo; what is waiting on James is in `REMINDERS.md`. Older plans are in `docs/archive/` and are not current. Do not write another plan or strategy document: James has asked for things that run, not for next steps.
 
-The marketing runs as a scheduled Claude session. Its runbook, and what it may and may not do unattended, is `ops/OPERATOR.md`. Prices and dated promotions have one source, `content/promotions.json`; only James changes a price.
+The marketing is one small scheduled Claude session. Its runbook, and what it may and may not do unattended, is `ops/OPERATOR.md`. HSA needs a permit for every public advertisement of a medicated oil, with or without a health claim, so nothing that names, shows or links to the oil is posted until `adPermit` in `content/promotions.json` is filled in (`marketing/queue.mjs` enforces it). Prices and dated promotions have one source, `content/promotions.json`; only James changes a price.
 
 This is a live revenue site for a 55+ audience. Take care with the homepage and the `/pay` path.
 

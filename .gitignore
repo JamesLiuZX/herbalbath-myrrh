@@ -32,3 +32,7 @@ next-env.d.ts
 
 # Autopilot scratch output (decks, exports, run summaries)
 .ops/
+
+# Calendar and clip videos are made on demand
+/marketing/calendar/out/
+/marketing/clips/out/

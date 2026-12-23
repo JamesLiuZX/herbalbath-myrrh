@@ -100,6 +100,24 @@ export function claimProblems(texts, lang, rules = loadRules()) {
   return [...new Set(errors)]
 }
 
+/** Is an HSA advertising permit recorded and still in date on `today` (YYYY-MM-DD, Singapore)? */
+export function adPermitValid(today, promotions = loadPromotions()) {
+  const p = promotions.adPermit
+  return Boolean(p?.number && p?.validUntil && p.validUntil >= today)
+}
+
+/**
+ * Why a public post would count as advertising the oil: it names the product,
+ * its price or how to pay, or links to a page that sells it. An empty list
+ * means it needs no permit. HSA's rule covers claim-free advertisements too.
+ */
+export function permitReasons({ text = "", link = "" }, rules = loadRules()) {
+  const lower = text.toLowerCase()
+  const words = [...new Set([...rules.permit.words.zh, ...rules.permit.words.en])].filter((w) => lower.includes(w.toLowerCase()))
+  const links = rules.permit.links.filter((host) => `${link} ${lower}`.includes(host))
+  return [...words.map((w) => `mentions “${w}”`), ...links.map((h) => `links to ${h}`)]
+}
+
 /**
  * Returns { errors, warnings } as plain sentences. Errors block publishing;
  * warnings are for the reviewer.

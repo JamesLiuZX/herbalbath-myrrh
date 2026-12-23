@@ -34,8 +34,8 @@ export default function RoadmapPage() {
         <p className="text-gray-600 mt-2 leading-relaxed">
           Multi-channel growth plan, corrected against real numbers and phased against the Q3/Q4 2026
           calendar. Deeper technical detail (env vars, WhatsApp template copy, outreach scripts) stays in{" "}
-          <code className="bg-gray-100 px-1 rounded">GROWTH.md</code> and{" "}
-          <code className="bg-gray-100 px-1 rounded">STRATEGY.md</code> in the repo — this page is the
+          <code className="bg-gray-100 px-1 rounded">docs/archive/GROWTH.md</code> and{" "}
+          <code className="bg-gray-100 px-1 rounded">docs/archive/STRATEGY.md</code> in the repo — this page is the
           current, decision-ready view.
         </p>
 

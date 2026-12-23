@@ -96,8 +96,8 @@ export default function InternalHubPage() {
         </div>
 
         <div className="mt-10 text-xs text-gray-400 border-t pt-4">
-          Deeper technical detail lives in <code className="bg-gray-100 px-1 rounded">STRATEGY.md</code> and{" "}
-          <code className="bg-gray-100 px-1 rounded">GROWTH.md</code> in the repo — this section is the
+          Deeper technical detail lives in <code className="bg-gray-100 px-1 rounded">docs/archive/STRATEGY.md</code> and{" "}
+          <code className="bg-gray-100 px-1 rounded">docs/archive/GROWTH.md</code> in the repo — this section is the
           living, corrected, decision-ready view.
         </div>
       </main>

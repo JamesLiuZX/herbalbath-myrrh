@@ -2,7 +2,7 @@
   "note": "Written by the operator at the end of every run (ops/OPERATOR.md). Public file: counts and dates only, never names, addresses or email text. .github/workflows/heartbeat.yml fails if lastRun is more than 9 days old.",
   "lastRun": "2026-12-21T23:14:31Z",
   "shift": "calendar",
-  "paused": false,
+  "paused": true,
   "engines": {
     "site": "failing: HTTP 451",
     "email": "waiting: Resend key and sender address",
@@ -30,7 +30,8 @@
   },
   "privateStore": "attached",
   "needsJames": [
-    "THE SITE IS DOWN since 16 Dec: herbalbathsg.com and /pay return Vercel 451 DEPLOYMENT_DISABLED (still so on 22 Dec 07:14 SGT). Check the Vercel dashboard and Vercel's emails.",
-    "Open the Control Room: 6 trade emails to approve, 5 decisions, 5 setup steps (about 75 minutes of setup in all, partly estimated). Nothing there has been answered since 28 Nov."
-  ]
+    "The shop is still down (Vercel 451 since 16 Dec 2026).",
+    "REMINDERS.md has the short list."
+  ],
+  "pausedNote": "James switched the daily operator off on 22 Dec 2026. The smaller job in ops/OPERATOR.md starts when he has connected Buffer and said yes. While this is true, only the shop check can fail the workflow."
 }

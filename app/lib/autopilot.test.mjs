@@ -117,8 +117,9 @@ test("after a mid-output fallback, only safe blocks are echoed back", () => {
 })
 
 test("pauses stop the team, from any of the three places", () => {
-  const config = loadConfig()
+  const config = { ...loadConfig(), paused: false } // the committed switch may be either way
   assert.equal(pauseReason({ config, state: {}, agent: "social", env: {} }), null)
+  assert.ok(pauseReason({ config: { ...config, paused: true }, state: {}, agent: "social", env: {} }))
   assert.match(pauseReason({ config, state: {}, agent: "social", env: { AUTOPILOT_PAUSED: "true" } }), /AUTOPILOT_PAUSED/)
   assert.match(pauseReason({ config, state: { paused: { all: true } }, agent: "social", env: {} }), /Telegram/)
   assert.match(pauseReason({ config, state: { paused: { agents: { b2b: true } } }, agent: "b2b", env: {} }), /b2b/)
@@ -137,6 +138,7 @@ test("the social agent can only add posts that pass every rule", () => {
   assert.throws(() => add({ publishAt: when, lang: "zh", pillar: "tip", text: "这款喷雾效果神奇，无副作用，大家快来试试看吧。", imagePrompt: "a park" }), /banned/)
   assert.throws(() => add({ publishAt: when, lang: "zh", pillar: "product", text: "HerbalBath 没药草本能量油可以缓解肩颈酸痛，欢迎订购。", link: "https://herbalbathsg.com/pay" }), /缓解/)
   assert.throws(() => add({ publishAt: when, lang: "zh", pillar: "product", text: "HerbalBath 没药草本能量油，送给爸妈的一份心意，欢迎订购。", link: "https://herbalbathsg.com/pay" }), /approved claim/)
+  assert.throws(() => add({ publishAt: when, lang: "zh", pillar: "product", text: "HerbalBath 没药草本能量油，10秒感受温热，送给爸妈的一份心意。", link: "https://herbalbathsg.com/pay" }), /needs an HSA advertising permit/)
   assert.throws(() => add({ publishAt: when, lang: "en", pillar: "article", text: "Our new guide on something useful for families in Singapore.", link: "https://herbalbathsg.com/blog/no-such-article" }), /isn't live or planned/)
   assert.throws(() => add({ publishAt: when, lang: "en", pillar: "tip", text: "A short reminder to drink water on hot days, especially for seniors." }), /link or an imagePrompt/)
   const ok = add({ publishAt: when, lang: "zh", pillar: "tip", text: "下雨天组屋走廊容易湿滑，出门穿防滑、合脚的鞋，走慢一点。", imagePrompt: "Rainy HDB corridor, an elderly woman walking carefully with an umbrella, photorealistic" })

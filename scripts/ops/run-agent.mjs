@@ -190,7 +190,7 @@ async function main() {
 
   const config = loadConfig()
   const vault = new Vault()
-  if (!dryRun && !vault.available) throw new Error("Set OPS_DATA_KEY (see ops/README.md) so the team can keep its private notes.")
+  if (!dryRun && !vault.available) throw new Error("Set OPS_DATA_KEY (see docs/archive/AUTOPILOT.md) so the team can keep its private notes.")
   const changes = new Changes({ vault })
   let state = STATE_FALLBACK
   try {

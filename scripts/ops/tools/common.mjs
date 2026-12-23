@@ -18,8 +18,7 @@ const READABLE = [
   "marketing/facebook",
   "app/lib/growth-config.ts",
   "app/lib/outreach-targets.ts",
-  "STRATEGY.md",
-  "GROWTH.md",
+  "docs/archive",
   "SEO.md",
   "REMINDERS.md",
 ]

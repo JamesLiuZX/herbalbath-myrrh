@@ -17,7 +17,7 @@
 
 import { writeFileSync, readFileSync } from "node:fs"
 import path from "node:path"
-import { ROOT, claimProblems, loadRules } from "../content/lib.mjs"
+import { ROOT, adPermitValid, claimProblems, loadRules, permitReasons } from "../content/lib.mjs"
 import { SITE, absolute, postsCsv, tagged } from "./posts-lib.mjs"
 
 const POSTS = path.join(ROOT, "marketing/facebook/posts.json")
@@ -99,6 +99,11 @@ async function main() {
     if (problems.length) {
       console.log(`✗ ${label}: fails the claims rules (${problems.join("; ")})`)
       failed++
+      continue
+    }
+    const permit = adPermitValid(p.publishAt.slice(0, 10)) ? [] : permitReasons(p, rules)
+    if (permit.length) {
+      console.log(`· ${label}: held, needs an HSA advertising permit (${permit.join("; ")})`)
       continue
     }
     if (taken.has(at)) {

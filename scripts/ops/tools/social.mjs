@@ -3,7 +3,7 @@
 
 import { existsSync } from "node:fs"
 import path from "node:path"
-import { claimProblems, legacyTitles, loadArticles, loadCalendar, loadRules } from "../../content/lib.mjs"
+import { adPermitValid, claimProblems, legacyTitles, loadArticles, loadCalendar, loadRules, permitReasons } from "../../content/lib.mjs"
 import { addDays, ROOT, sgTime } from "../lib/paths.mjs"
 import { obj, str } from "./common.mjs"
 import { postsCsv } from "../../facebook/posts-lib.mjs"
@@ -100,6 +100,7 @@ export function socialTools(ctx) {
         if (text.length < 20 || text.length > 1500) problems.push("text should be 20 to 1,500 characters")
         if (text.includes("**")) problems.push("no **bold**: Facebook shows the asterisks")
         problems.push(...claimProblems([text, input.imagePrompt ?? ""].filter(Boolean), input.lang, rules))
+        if (!adPermitValid(input.publishAt.slice(0, 10))) problems.push(...permitReasons({ text: `${text} ${input.imagePrompt ?? ""}`, link: input.link }, rules).map((r) => `needs an HSA advertising permit, and none is recorded: ${r}`))
         if (input.pillar === "product") {
           const approved = [...rules.product.approvedClaims.zh, ...rules.product.approvedClaims.en].map((c) => c.toLowerCase())
           if (!approved.some((c) => text.toLowerCase().includes(c))) problems.push("product posts must use at least one approved claim word for word")

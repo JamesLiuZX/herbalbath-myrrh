@@ -1,6 +1,8 @@
 # HerbalBath on Facebook
 
-Everything needed to start the HerbalBath Facebook Page: setup steps and copy, 35 posts written ahead from 重阳 (18 Oct 2026) to New Year 2027, and a script that schedules them.
+> **Since 23 Dec 2026 posts go out through Buffer**, together with the daily calendar (`marketing/queue.mjs`, `ops/OPERATOR.md`). The Graph API script in section 3 is the fallback. Both hold any post that names or links to the product until an HSA advertising permit is recorded.
+
+Setup steps and copy for the HerbalBath Facebook Page, the posts written ahead, and a script that can schedule them.
 
 | File | What it is |
 |---|---|
@@ -69,7 +71,7 @@ Optional, for ads later: in **Meta Events Manager**, create a Pixel, put its ID 
 Reply within a day. Never give medical advice in a comment. Some replies you can reuse:
 
 - **A health question:** 谢谢您的留言🙏 每个人的情况不一样。如果疼痛持续或加重，或者有红肿、发烧，请尽快看医生。
-- **How to order:** 谢谢支持！可以在 herbalbathsg.com/pay 用PayNow下单，或WhatsApp 8426 1225，我们帮您安排。
+- **How to order:** 谢谢支持！请WhatsApp 8426 1225，我们帮您安排。
 - **A complaint:** 很抱歉让您有不好的体验。请WhatsApp 8426 1225告诉我们详情，我们会尽快处理。
 - **"Is this a scam?":** HerbalBath 不会私信要求您安装应用程序，也不会索取Singpass或银行登录资料。下单只需 herbalbathsg.com 或 WhatsApp 8426 1225。有疑问也可以打ScamShield热线1799。
 

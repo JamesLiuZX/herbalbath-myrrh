@@ -1,6 +1,6 @@
 {
-  "note": "What the operator may do on its own (ops/OPERATOR.md). runtime: claude-session = the scheduled Claude session runs the team; the GitHub Actions agents below are off unless run by hand. actions.emails: review = each trade email batch waits for James; auto = approved drafts go out within limits.emailsPerDay (James sets this after approving the first batch). To stop everything: set paused to true. To stop one engine: set its paused to true.",
-  "paused": false,
+  "note": "What the operator may do on its own (ops/OPERATOR.md). runtime: claude-session = the scheduled Claude session runs the team; the GitHub Actions agents below are off unless run by hand. actions.emails: review = each trade email batch waits for James; auto = approved drafts go out within limits.emailsPerDay (James sets this after approving the first batch). To stop everything: set paused to true. It is true since 23 Dec 2026: James switched the daily operator off on 22 Dec, and the smaller job in ops/OPERATOR.md starts only when he says so. To stop one engine: set its paused to true.",
+  "paused": true,
   "model": "claude-opus-5-5",
   "agents": {
     "research": {

@@ -1,6 +1,8 @@
 # Herbalbathsg redesign
 
-**Running the business side:** [`ops/README.md`](ops/README.md) (Autopilot, the AI marketing team) · [`SEO.md`](SEO.md) (blog and the weekly content engine) · [`marketing/facebook/README.md`](marketing/facebook/README.md) (the Facebook Page) · [`GROWTH.md`](GROWTH.md) and [`STRATEGY.md`](STRATEGY.md) (strategy).
+**Running the business side:** [`ops/OPERATOR.md`](ops/OPERATOR.md) (the scheduled job) · [`REMINDERS.md`](REMINDERS.md) (what is waiting on James) · [`ops/knowledge/product.md`](ops/knowledge/product.md) (what may be said about the product) · [`SEO.md`](SEO.md) (the blog).
+
+**The ad library:** `marketing/calendar/library/` has 56 daily pictures, 28 Dec 2026 to 21 Feb 2027. `node marketing/calendar/render.mjs video all` makes the matching videos. `node marketing/queue.mjs` lists what goes out next. `node marketing/clips/cut.mjs` turns phone clips into a captioned video.
 
 *Automatically synced with your [v0.dev](https://v0.dev) deployments*
 
