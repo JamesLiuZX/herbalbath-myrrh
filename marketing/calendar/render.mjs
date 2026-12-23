@@ -4,7 +4,7 @@
 //   node marketing/calendar/render.mjs video 2027-01-01 [...]              -> out/<date>.mp4  (1080x1920, 8 s)
 //   ... image all        every day in days.json that has no file yet
 // Options: --out <dir>  --force
-import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, mkdtempSync } from "node:fs"
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync, rmSync, mkdtempSync } from "node:fs"
 import { spawn } from "node:child_process"
 import { tmpdir } from "node:os"
 import path from "node:path"
@@ -57,7 +57,7 @@ async function one(day) {
     const wav = path.join(tmp, `${day.date}.wav`)
     writeFileSync(wav, soundtrack(SECONDS, day.mark ? 1 : 0))
     const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-r", String(FPS), "-i", "-", "-i", wav,
-      "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", target], { stdio: ["pipe", "inherit", "inherit"] })
+      "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", `${target}.part.mp4`], { stdio: ["pipe", "inherit", "inherit"] })
     let last = null
     for (let i = 0; i < FPS * SECONDS; i++) {
       const t = i / FPS
@@ -68,7 +68,8 @@ async function one(day) {
       if (!ff.stdin.write(last)) await new Promise((r) => ff.stdin.once("drain", r))
     }
     ff.stdin.end()
-    await new Promise((r) => ff.on("close", r))
+    if ((await new Promise((r) => ff.on("close", r))) !== 0) throw new Error(`ffmpeg failed on ${day.date}`)
+    renameSync(`${target}.part.mp4`, target) // only a finished video gets its name
   }
   await page.close()
   console.log(target)

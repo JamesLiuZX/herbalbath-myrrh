@@ -8,6 +8,7 @@ import { randomBytes } from "node:crypto"
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
+import { adPermitValid } from "../../scripts/content/lib.mjs"
 import { Changes } from "../../scripts/ops/lib/changes.mjs"
 import { echoable } from "../../scripts/ops/lib/claude.mjs"
 import { loadConfig, pauseReason } from "../../scripts/ops/lib/config.mjs"
@@ -138,7 +139,7 @@ test("the social agent can only add posts that pass every rule", () => {
   assert.throws(() => add({ publishAt: when, lang: "zh", pillar: "tip", text: "这款喷雾效果神奇，无副作用，大家快来试试看吧。", imagePrompt: "a park" }), /banned/)
   assert.throws(() => add({ publishAt: when, lang: "zh", pillar: "product", text: "HerbalBath 没药草本能量油可以缓解肩颈酸痛，欢迎订购。", link: "https://herbalbathsg.com/pay" }), /缓解/)
   assert.throws(() => add({ publishAt: when, lang: "zh", pillar: "product", text: "HerbalBath 没药草本能量油，送给爸妈的一份心意，欢迎订购。", link: "https://herbalbathsg.com/pay" }), /approved claim/)
-  assert.throws(() => add({ publishAt: when, lang: "zh", pillar: "product", text: "HerbalBath 没药草本能量油，10秒感受温热，送给爸妈的一份心意。", link: "https://herbalbathsg.com/pay" }), /needs an HSA advertising permit/)
+  if (!adPermitValid(when.slice(0, 10))) assert.throws(() => add({ publishAt: when, lang: "zh", pillar: "product", text: "HerbalBath 没药草本能量油，10秒感受温热，送给爸妈的一份心意。", link: "https://herbalbathsg.com/pay" }), /needs an HSA advertising permit/)
   assert.throws(() => add({ publishAt: when, lang: "en", pillar: "article", text: "Our new guide on something useful for families in Singapore.", link: "https://herbalbathsg.com/blog/no-such-article" }), /isn't live or planned/)
   assert.throws(() => add({ publishAt: when, lang: "en", pillar: "tip", text: "A short reminder to drink water on hot days, especially for seniors." }), /link or an imagePrompt/)
   const ok = add({ publishAt: when, lang: "zh", pillar: "tip", text: "下雨天组屋走廊容易湿滑，出门穿防滑、合脚的鞋，走慢一点。", imagePrompt: "Rainy HDB corridor, an elderly woman walking carefully with an umbrella, photorealistic" })

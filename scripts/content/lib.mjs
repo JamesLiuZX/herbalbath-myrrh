@@ -111,11 +111,16 @@ export function adPermitValid(today, promotions = loadPromotions()) {
  * its price or how to pay, or links to a page that sells it. An empty list
  * means it needs no permit. HSA's rule covers claim-free advertisements too.
  */
-export function permitReasons({ text = "", link = "" }, rules = loadRules()) {
+export function permitReasons({ text = "", link = "", image = "" }, rules = loadRules()) {
   const lower = text.toLowerCase()
-  const words = [...new Set([...rules.permit.words.zh, ...rules.permit.words.en])].filter((w) => lower.includes(w.toLowerCase()))
-  const links = rules.permit.links.filter((host) => `${link} ${lower}`.includes(host))
-  return [...words.map((w) => `mentions “${w}”`), ...links.map((h) => `links to ${h}`)]
+  // An approved claim describes the oil even when nothing names it. A hashtag drops the spaces: #HerbalEnergyOil.
+  const all = [rules.permit.words, rules.product.approvedClaims].flatMap((x) => [...x.zh, ...x.en])
+  const words = [...new Set(all)].filter((w) => [w, w.replaceAll(" ", "")].some((x) => lower.includes(x.toLowerCase())))
+  const links = rules.permit.links.filter((host) => `${link} ${text}`.toLowerCase().includes(host))
+  const price = text.match(/(?:S?[$＄]|SGD)\s*(?:39|72|117)(?!\d)|(?<!\d)(?:39|72|117)\s*(?:元|块|塊|新币|dollars)/i)
+  // Apart from the logo, public/images is the product and the listing. Kino's product pictures have “product” in the name.
+  const shown = image && !/^\/(?:images\/logo\.png$|social\/(?!.*product))/.test(image)
+  return [...words.map((w) => `mentions “${w}”`), ...links.map((h) => `links to ${h}`), ...(price ? [`gives the price “${price[0]}”`] : []), ...(shown ? [`may show the product: ${image}`] : [])]
 }
 
 /**

@@ -21,9 +21,9 @@ public, so it holds no customer, partner or sales details.
 ## Dates
 
 - 4 Jan 2027: last sensible day to file the HSA permit for a decision before the end of January.
-- 31 Jan 2027: is the calendar earning its place? The rule is in `ops/OPERATOR.md`.
+- 1 Feb 2027: is the calendar earning its place on TikTok? The rule is in `ops/OPERATOR.md`.
 - 5 to 8 Feb 2027: Chinese New Year. Set the Shopee holiday dates before then.
-- 20 Feb 2027: the calendar ends. Continue or stop.
+- 18 Feb 2027: continue the calendar or stop. Its last page is 21 Feb.
 
 ## Changelog
 

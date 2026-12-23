@@ -31,10 +31,10 @@
   "permit": {
     "note": "HSA needs a permit before ANY public advertisement of a medicated oil or balm, even one that makes no health claim (read on hsa.gov.sg, 23 Dec 2026). So a public post that names, shows, prices or links to the product is held until content/promotions.json records an advertising permit (adPermit). Posts about the brand, the calendar, festivals and public information are not held.",
     "words": {
-      "zh": ["没药", "能量油", "喷雾", "S$39", "S$72", "S$117", "包邮", "PayNow"],
-      "en": ["myrrh", "energy oil", "spray", "S$39", "S$72", "S$117", "PayNow"]
+      "zh": ["没药", "沒藥", "能量油", "喷雾", "噴霧", "药油", "藥油", "草本油", "精油", "按摩油", "瓶草本沐", "单瓶装", "2瓶装", "4瓶装", "孝心礼盒", "S$39", "S$72", "S$117", "包邮", "货到付款", "PayNow", "下单", "订购", "主页链接", "小黄车"],
+      "en": ["myrrh", "energy oil", "herbal oil", "medicated oil", "massage oil", "our oil", "spray", "S$39", "S$72", "S$117", "PayNow", "shop now", "gift set", "link in bio", "Shopee", "Lazada", "Carousell", "TikTok Shop", "8426 1225"]
     },
-    "links": ["herbalbathsg.com", "shopee.sg", "lazada.sg", "wa.me", "tiktok.com"]
+    "links": ["herbalbathsg.com", "shopee.sg", "shp.ee", "shope.ee", "lazada.sg", "carousell", "linktr.ee", "wa.me", "api.whatsapp.com", "tiktok.com"]
   },
   "healthClusters": ["knee", "back", "joints", "exercise", "diet", "sleep", "caregiving", "home-safety"],
   "minSources": { "health": 2, "other": 0 },

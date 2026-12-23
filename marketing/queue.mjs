@@ -28,7 +28,7 @@ export function caption(day, channel) {
 }
 
 /** Every post due from `from` for `days` days, and the ones held back with the reason. */
-export function queue({ from, days = 10, limit = 10, channel, calendar = read("marketing/calendar/days.json"), posts = read("marketing/facebook/posts.json").posts, rules = loadRules(), promotions } = {}) {
+export function queue({ from, after = "", days = 10, limit = 10, channel, calendar = read("marketing/calendar/days.json"), posts = read("marketing/facebook/posts.json").posts, rules = loadRules(), promotions } = {}) {
   const to = new Date(Date.parse(`${from}T00:00:00Z`) + (days - 1) * 864e5).toISOString().slice(0, 10)
   const due = (date) => date >= from && date <= to
   const all = []
@@ -39,10 +39,10 @@ export function queue({ from, days = 10, limit = 10, channel, calendar = read("m
     }
   }
   for (const p of posts.filter((x) => due(x.publishAt.slice(0, 10)))) {
-    all.push({ id: p.id, channel: "facebook", at: p.publishAt, lang: p.lang, text: p.text, ...(p.link ? { link: p.link } : {}), ...(p.image ? { file: p.image } : {}) })
+    all.push({ id: p.id, channel: "facebook", at: p.publishAt, lang: p.lang, text: p.text, ...(p.link ? { link: p.link } : {}), ...(p.image ? { image: p.image, file: `public${p.image}` } : {}) })
   }
   const ready = [], held = [], count = {}
-  for (const post of all.filter((p) => !channel || p.channel === channel).sort((a, b) => a.at.localeCompare(b.at))) {
+  for (const post of all.filter((p) => p.at > after && (!channel || p.channel === channel)).sort((a, b) => a.at.localeCompare(b.at))) {
     const why = claimProblems([post.text], post.lang, rules)
     if (!adPermitValid(post.at.slice(0, 10), promotions)) why.push(...permitReasons(post, rules).map((r) => `needs an HSA permit: ${r}`))
     if (why.length) held.push({ id: post.id, at: post.at, why })
@@ -55,7 +55,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const arg = (n, d) => { const i = process.argv.indexOf(n); return i < 0 ? d : process.argv[i + 1] }
   // Never earlier than tomorrow, so a late run cannot schedule posts in the past.
   const tomorrow = new Date(Date.now() + 8 * 36e5 + 864e5).toISOString().slice(0, 10)
-  const { ready, held } = queue({ from: [arg("--from", tomorrow), tomorrow].sort().at(-1), days: Number(arg("--days", 10)), limit: Number(arg("--limit", 10)), channel: arg("--channel") })
+  // --after is the dueAt of the last queued post, in any time zone: carry on from the next post.
+  const after = arg("--after") ? new Date(Date.parse(arg("--after")) + 8 * 36e5).toISOString().slice(0, 16).replace("T", " ") : ""
+  const { ready, held } = queue({ after, from: [after.slice(0, 10) || arg("--from", tomorrow), tomorrow].sort().at(-1), days: Number(arg("--days", 10)), limit: Number(arg("--limit", 10)), channel: arg("--channel") })
   if (process.argv.includes("--render")) {
     for (const [kind, ext, dir] of [["image", "jpg", "library"], ["video", "mp4", "out"]]) {
       const dates = ready.filter((p) => p.media === kind && !existsSync(path.join(ROOT, p.file))).map((p) => p.file.match(/(\d{4}-\d{2}-\d{2})\./)[1])

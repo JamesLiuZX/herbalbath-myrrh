@@ -34,7 +34,8 @@ export function riddleOf(date, days = JSON.parse(readFileSync(path.join(CAL, "da
 
 // The transcriber mishears the product's name (it heard "Herbal Energy Oil" as
 // 布兰尼基油), so without a permit any talk of oil, rubbing or aches is stopped too.
-const OIL_TALK = ["油", "痛", "疼", "酸", "擦", "涂", "抹", "麻", "好用", "有效", "见效", "舒服", "买"]
+const OIL_TALK = ["油", "oil", "痛", "疼", "酸", "擦", "涂", "抹", "喷", "麻", "瓶", "膝盖", "肩膀", "热热", "松了", "好多了", "好用", "有效", "见效", "副作用", "舒服", "买"]
+const HARMLESS = /天麻|麻黄|升麻|火麻仁|芝麻|麻将|麻烦|酸枣|酸梅|买菜/g // guesses at the riddle, and small talk
 
 /** Everything a viewer would hear or read, checked the way a written post is, and more strictly for speech. */
 export function clipProblems(cut, { today, promotions } = {}) {
@@ -43,7 +44,7 @@ export function clipProblems(cut, { today, promotions } = {}) {
   const why = claimProblems([text], "zh")
   if (!adPermitValid(today, promotions)) {
     why.push(...permitReasons({ text }).map((r) => `needs an HSA permit: ${r}`))
-    for (const line of said) { const w = OIL_TALK.find((x) => line.includes(x)); if (w) why.push(`“${line}” sounds like talk about the oil (“${w}”): cut it out, or wait for the permit`) }
+    for (const line of said) { const w = OIL_TALK.find((x) => line.toLowerCase().replace(HARMLESS, "").includes(x)); if (w) why.push(`“${line}” sounds like talk about the oil (“${w}”): move from/to past it (deleting the caption keeps the voice), or wait for the permit`) }
   }
   return why
 }
@@ -86,7 +87,7 @@ async function make() {
   const enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2"]
   const parts = []
   writeFileSync(`${tmp}/s.wav`, soundtrack(8, 1))
-  const still = (img, len, from) => { const f = `${tmp}/part${parts.length}.mp4`; run("ffmpeg", ["-v", "error", "-y", "-loop", "1", "-t", String(len), "-i", img, "-ss", String(from), "-t", String(len), "-i", `${tmp}/s.wav`, "-vf", `scale=1188:2112,zoompan=z='1.1-0.0011*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30`, "-af", `afade=t=out:st=${len - 0.35}:d=0.35`, ...enc, "-shortest", f]); parts.push(f) }
+  const still = (img, len, from) => { const f = `${tmp}/part${parts.length}.mp4`; run("ffmpeg", ["-v", "error", "-y", "-framerate", "30", "-loop", "1", "-t", String(len), "-i", img, "-ss", String(from), "-t", String(len), "-i", `${tmp}/s.wav`, "-vf", `scale=1188:2112,zoompan=z='1.1-0.0011*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30`, "-af", `afade=t=out:st=${len - 0.35}:d=0.35`, ...enc, "-shortest", f]); parts.push(f) }
   if (cut.question) still(await png(card("考考街坊", "打一中药名", cut.question, "您猜是什么？")), 2.6, 1.8)
   const bar = await png(cut.question ? `<div class="bar">${logo}<span>打一中药名<b>${esc(cut.question)}</b></span></div>` : `<div class="bar" style="right:auto">${logo}<b>草本沐</b></div>`)
   for (const c of cut.clips) {

@@ -18,18 +18,17 @@ Meta requires a real person's Facebook account behind every Page, so this step i
 2. **Page name:** `HerbalBath SG`
 3. **Category:** type "Health" and pick the closest match (for example *Health & wellness website* or *Health/beauty*); add *Shopping & retail* as a second.
 4. **Bio** (Facebook allows 101 characters):
-   - 中文：`新加坡乐龄生活小百科：居家安全、乐龄活动、照顾长辈、节日习俗。HerbalBath 没药喷雾，100%天然成分。`
-   - English: `Practical tips for ageing well in Singapore, and HerbalBath Myrrh Spray: 100% natural ingredients.`
+   - 中文：`新加坡乐龄生活小百科：居家安全、乐龄活动、照顾长辈、节日习俗。HerbalBath 草本沐。`
+   - English: `Practical tips for ageing well in Singapore, from HerbalBath 草本沐.`
 5. **Username:** Settings → Page setup → Username → `herbalbathsg` (or `herbalbath.sg` if taken). Your link becomes facebook.com/herbalbathsg.
 6. **Profile picture:** `public/images/logo.png` (512×512). Facebook crops it to a circle; check that nothing important is cut off.
 7. **Cover photo:** generate one in Kino (Image tool, 16:9) with the prompt below. Facebook crops covers differently on phones and computers, so keep the subject in the middle.
    > A wide, sunlit Singapore park connector in the morning, an elderly Chinese couple walking together under rain trees, a younger family member a few steps behind them, soft greens and warm cream tones, open sky on the left, photorealistic, no text
-8. **Contact details:** website `https://herbalbathsg.com`, WhatsApp `8426 1225` (Settings → Linked accounts → WhatsApp), email `hello@herbalbathsg.com`, service area Singapore. No street address: it's an online shop.
-9. **Action button:** *Send WhatsApp message*, or *Shop now* linking to `https://herbalbathsg.com/pay`.
+8. **Contact details:** WhatsApp `8426 1225` (Settings → Linked accounts → WhatsApp), service area Singapore. Leave the website empty until an HSA advertising permit is recorded, because it sells the oil. No street address: it's an online shop.
+9. **Action button:** *Send WhatsApp message*. Not *Shop now*, until the permit is recorded.
 10. **Welcome post:** post this and pin it (⋯ → Pin to top):
     > 欢迎来到 HerbalBath SG！🌿
-    > 这里会分享新加坡乐龄生活的实用资讯：居家安全、乐龄活动、照顾长辈、节日习俗，也会介绍我们的 HerbalBath 没药喷雾（100%天然成分，一瓶可用3-4个月）。
-    > 订购：herbalbathsg.com/pay ｜ WhatsApp 8426 1225
+    > 这里会分享新加坡乐龄生活的实用资讯：居家安全、乐龄活动、照顾长辈、节日习俗，还有每天一张草本沐日历。
 11. **Tell the website about it:** add the Page's URL to `SOCIAL_PROFILES` in `app/lib/growth-config.ts`. Search engines then know the Page is officially yours (SEO.md).
 
 Optional, for ads later: in **Meta Events Manager**, create a Pixel, put its ID in Vercel as `NEXT_PUBLIC_META_PIXEL_ID`, and redeploy. The site already sends page views, plus a "Contact" event when someone taps WhatsApp.
@@ -44,7 +43,7 @@ Optional, for ads later: in **Meta Events Manager**, create a Pixel, put its ID 
 
 ## 3. Scheduling
 
-**Without code.** Meta Business Suite → Planner → Create post. Paste the text and link from `posts.csv`, set the date and time, and schedule. About two minutes a post.
+**Without code.** Meta Business Suite → Planner → Create post. Paste the text and link from `posts.csv`, set the date and time, and schedule. The file holds the product posts too, so use only the ones that `node marketing/queue.mjs --channel facebook --days 60 --limit 99` lists as ready. About two minutes a post.
 
 **With the script.** It takes about 20 minutes to set up once, then a single command every few weeks.
 

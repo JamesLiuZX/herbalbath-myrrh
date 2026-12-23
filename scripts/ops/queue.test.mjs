@@ -16,6 +16,10 @@ test("anything that names, prices or links to the oil needs an advertising permi
   assert.match(permitReasons({ text: "没药草本能量油，送给爸妈" }).join(), /没药/)
   assert.match(permitReasons({ text: "One bottle is S$39" }).join(), /S\$39/)
   assert.match(permitReasons({ text: "新文章", link: "https://herbalbathsg.com/blog/x" }).join(), /herbalbathsg/)
+  assert.match(permitReasons({ text: "草本沐：10秒感受温热" }).join(), /温热/)
+  assert.match(permitReasons({ text: "老字号，$39一瓶" }).join(), /\$39/)
+  assert.match(permitReasons({ text: "#HerbalEnergyOil 新年快乐" }).join(), /energy oil/)
+  assert.match(permitReasons({ text: "新年快乐", image: "/images/og-image.jpg" }).join(), /may show the product/)
   assert.equal(adPermitValid("2027-01-01", none), false)
   assert.equal(adPermitValid("2027-12-31", held), true)
   assert.equal(adPermitValid("2028-01-01", held), false)
@@ -26,7 +30,7 @@ test("the calendar has no gaps, its pictures exist, and every riddle is answered
     if (i) assert.equal(Date.parse(d.date) - Date.parse(days[i - 1].date), 864e5, `gap before ${d.date}`)
     assert.ok(existsSync(path.join(ROOT, `marketing/calendar/library/${d.date}.jpg`)), `no picture for ${d.date}`)
     for (const ch of ["tiktok", "facebook"]) {
-      const text = caption(d, ch)
+      const text = `${caption(d, ch)}\n${d.foot}` // the footer is printed on the picture only
       assert.deepEqual([...claimProblems([text], "zh"), ...permitReasons({ text })], [], `${d.date} ${ch}`)
     }
     if (d.footLabel === "猜药名" && i + 1 < days.length) {
@@ -54,4 +58,9 @@ test("a clip in which someone talks about the oil is refused until there is a pe
   assert.match(clipProblems(cut("这个油擦了很舒服"), { today: "2027-01-10", promotions: none }).join(), /oil/)
   assert.deepEqual(clipProblems(cut("我每天都擦"), { today: "2027-01-10", promotions: held }), [])
   assert.match(clipProblems(cut("用了就根治"), { today: "2027-01-10", promotions: held }).join(), /根治/)
+})
+
+test("a run carries on after the last queued post, even in the middle of a day", () => {
+  const { ready } = queue({ from: "2027-01-13", after: "2027-01-13 07:30", channel: "facebook" })
+  assert.equal(ready[0].at, "2027-01-13 20:00")
 })
