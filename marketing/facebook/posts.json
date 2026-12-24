@@ -1,5 +1,5 @@
 {
-  "note": "Pre-written posts for the HerbalBath Facebook Page, 18 Oct 2026 to 1 Jan 2027, three a week (Mon 08:30 article, Wed 20:00 tip or community, Sat 09:00 family or product), plus festival days. Times are Singapore time. Checked by pnpm test against content/rules.json, the same rules as the blog. Scheduled by scripts/facebook/schedule-posts.mjs; see README.md. Links to herbalbathsg.com get UTM tags added when scheduled, and a post that links to an article waits until the article is live. Product posts are at most one in five.",
+  "note": "Pre-written posts for the HerbalBath Facebook Page, 26 Oct 2026 to 3 Feb 2027, three a week (Mon 08:30 article, Wed 20:00 tip or community, Sat 09:00 family or product), plus festival days. Times are Singapore time. Checked by pnpm test against content/rules.json, the same rules as the blog. Sent through Buffer by marketing/queue.mjs, which holds every post that names or links to the oil; scripts/facebook/schedule-posts.mjs is the fallback; see README.md. Links to herbalbathsg.com get UTM tags added when scheduled, and a post that links to an article waits until the article is live. Product posts are at most one in five.",
   "posts": [
     {
       "id": "2026-10-26-helper-massage",
@@ -189,7 +189,7 @@
       "publishAt": "2026-12-30 20:00",
       "lang": "zh",
       "pillar": "community",
-      "text": "2026年快结束了。谢谢每一位支持HerbalBath的朋友，也谢谢在WhatsApp和我们分享故事的长辈和家人。🙏\n\n新的一年，您希望我们多写哪些主题？居家安全、乐龄活动、照顾长辈、节日习俗……欢迎留言告诉我们！"
+      "text": "2026年快结束了。谢谢每一位支持HerbalBath的朋友和家人。🙏\n\n新的一年，您希望我们多写哪些主题？居家安全、乐龄活动、照顾长辈、节日习俗……欢迎留言告诉我们！"
     },
     {
       "id": "2027-01-01-new-year",
@@ -299,7 +299,7 @@
       "publishAt": "2027-01-23 09:00",
       "lang": "zh",
       "pillar": "tip",
-      "text": "照顾家人的您，也要照顾好自己。🤍\n\n如果家里有需要长期照顾的长辈，可以了解AIC的居家照护津贴（Home Caregiving Grant）：符合条件的家庭每个月可以领取现金补贴，分担照顾的开销。资格和申请方法，请以AIC网站的最新资料为准，也可以打AIC热线1800-650-6060询问。\n\n#照顾者",
+      "text": "照顾家人的您，也要照顾好自己。🤍\n\n如果家里有需要长期照顾的长辈，可以了解AIC的 Home Caregiving Grant，这是给在家照顾长辈的家庭的津贴：符合条件的家庭每个月可以领取现金补贴，分担照顾的开销。资格和申请方法，请以AIC网站的最新资料为准，也可以打AIC热线1800-650-6060询问。\n\n#照顾者",
       "link": "https://www.aic.sg/Financial-Assistance/Home-Caregiving-Grant",
       "sources": [
         "aic-hcg"

@@ -7,13 +7,13 @@
 //   2. node marketing/clips/cut.mjs make cut.json --out marketing/clips/out/quiz-0107.mp4
 //      question card, the clips with large Chinese captions, answer card.
 //
-// Step 2 refuses a clip in which anyone names the oil or makes a claim, until
-// content/promotions.json records an HSA advertising permit.
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+// Step 2 refuses a clip in which anyone names the oil or makes a claim, unless the HSA
+// advertising permit in content/promotions.json covers the `id` in cut.json.
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { spawnSync } from "node:child_process"
 import { homedir, tmpdir } from "node:os"
 import path from "node:path"
-import { adPermitValid, claimProblems, permitReasons } from "../../scripts/content/lib.mjs"
+import { adPermitCovers, claimProblems, permitReasons } from "../../scripts/content/lib.mjs"
 import { soundtrack } from "../calendar/sound.mjs"
 import { fonts, playwright } from "../calendar/tools.mjs"
 
@@ -22,7 +22,13 @@ const args = process.argv.slice(2)
 const opt = (n) => { const i = args.indexOf(n); return i < 0 ? undefined : args.splice(i, 2)[1] }
 const out = opt("--out"), riddle = opt("--riddle")
 const [mode, ...files] = args
-const run = (cmd, a, o = {}) => { const r = spawnSync(cmd, a, { encoding: "utf8", maxBuffer: 1 << 28, ...o }); if (r.status !== 0) { console.error(`${cmd} failed: ${(r.stderr ?? "").slice(-800)}`); process.exit(1) } return r.stdout }
+const run = (cmd, a, tries = 1) => {
+  for (;;) {
+    const r = spawnSync(cmd, a, { encoding: "utf8", maxBuffer: 1 << 28 })
+    if (r.status === 0) return r.stdout
+    if (--tries < 1) { console.error(`${cmd} failed: ${(r.stderr ?? "").slice(-800)}`); process.exit(1) }
+  }
+}
 
 /** Question and answer for a riddle day, taken from the calendar so both always agree. */
 export function riddleOf(date, days = JSON.parse(readFileSync(path.join(CAL, "days.json"), "utf8"))) {
@@ -42,7 +48,7 @@ export function clipProblems(cut, { today, promotions } = {}) {
   const said = cut.clips.flatMap((c) => c.words.filter((w) => w[1] > c.from && w[0] < c.to).map((w) => w[2]))
   const text = [cut.question, cut.answer, cut.why, ...said].filter(Boolean).join("，")
   const why = claimProblems([text], "zh")
-  if (!adPermitValid(today, promotions)) {
+  if (!adPermitCovers(today, cut.id, promotions)) {
     why.push(...permitReasons({ text }).map((r) => `needs an HSA permit: ${r}`))
     for (const line of said) { const w = OIL_TALK.find((x) => line.toLowerCase().replace(HARMLESS, "").includes(x)); if (w) why.push(`“${line}” sounds like talk about the oil (“${w}”): move from/to past it (deleting the caption keeps the voice), or wait for the permit`) }
   }
@@ -51,8 +57,9 @@ export function clipProblems(cut, { today, promotions } = {}) {
 
 async function words() {
   const env = path.join(homedir(), ".cache/hb-whisper"), py = path.join(env, "bin/python")
-  if (!existsSync(py)) { run("python3", ["-m", "venv", env]); run(py, ["-m", "pip", "install", "-q", "faster-whisper==1.2.1", "av==14.2.0"]) }
-  const clips = JSON.parse(run(py, [path.join(HERE, "words.py"), ...files.map((f) => path.resolve(f))]))
+  // A new machine downloads about 850 MB here, and a download can break off (24 Dec 2026): repair and try again.
+  if (spawnSync(py, ["-c", "import faster_whisper"]).status !== 0) { run("python3", ["-m", "venv", "--clear", env]); run(py, ["-m", "pip", "install", "-q", "faster-whisper==1.2.1", "av==14.2.0"], 3) }
+  const clips = JSON.parse(run(py, [path.join(HERE, "words.py"), ...files.map((f) => path.resolve(f))], 3))
   for (const c of clips) { c.from = Math.max(0, (c.words[0]?.[0] ?? 0) - 0.25); c.to = (c.words.at(-1)?.[1] ?? 0) + 0.35 }
   const r = riddle ? riddleOf(riddle) : { question: "", answer: "", why: "" }
   console.log(JSON.stringify({ ...r, clips: clips.filter((c) => c.words.length) }, null, 1))

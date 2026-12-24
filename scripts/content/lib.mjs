@@ -100,10 +100,14 @@ export function claimProblems(texts, lang, rules = loadRules()) {
   return [...new Set(errors)]
 }
 
-/** Is an HSA advertising permit recorded and still in date on `today` (YYYY-MM-DD, Singapore)? */
-export function adPermitValid(today, promotions = loadPromotions()) {
+/**
+ * Does HSA's advertising permit cover this post on `day` (YYYY-MM-DD, Singapore)?
+ * HSA approves one finished advertisement, not the product, so a permit opens
+ * only the posts named in adPermit.posts. Every other one stays held.
+ */
+export function adPermitCovers(day, id, promotions = loadPromotions()) {
   const p = promotions.adPermit
-  return Boolean(p?.number && p?.validUntil && p.validUntil >= today)
+  return Boolean(p?.number && p.validUntil >= day && p.posts?.includes(id))
 }
 
 /**

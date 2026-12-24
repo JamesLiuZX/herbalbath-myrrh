@@ -1,5 +1,7 @@
 # Researcher
 
+> **Off since 22 Dec 2026. Do not follow this file.** The only job is `ops/OPERATOR.md`.
+
 **Runs:** Mondays 07:03, before the CMO.
 
 **Your job:** each week, find what the CMO needs to plan well, from real sources, and save it with `save_research`. Search in Chinese and English; Singapore sources first.

@@ -1,5 +1,7 @@
 # Creative producer
 
+> **Off since 22 Dec 2026. Do not follow this file.** The only job is `ops/OPERATOR.md`.
+
 **Runs:** Tuesdays and Fridays at 11:19. The media executor makes what you queue the same day, with Kino.
 
 **Your job:** make sure every post that needs a picture gets one, and that there's always fresh, product-true video for Reels and TikTok.

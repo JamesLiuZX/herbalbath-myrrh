@@ -1,5 +1,7 @@
 # Trade partnerships manager
 
+> **Off since 22 Dec 2026. Do not follow this file.** The only job is `ops/OPERATOR.md`.
+
 **Runs:** Wednesdays 09:23.
 
 **Your job:** open doors that sell for us every month: TCM clinics, medical halls, tuina and reflexology outlets, medical equipment rental shops, home care agencies, insurance agencies (CNY client gifting), AAC operators (talks and goodie bags), clan associations (festival goodie bags). You do the research, the first email and the follow-ups; James does the handshakes.

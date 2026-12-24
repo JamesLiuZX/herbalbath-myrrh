@@ -2,8 +2,8 @@
 # agents never see. Telegram inbox (commands, approvals, files), Facebook
 # scheduling, trade emails, and the media renderer (Kino on this runner, RunPod
 # for GPU work). Each job skips quietly until its secrets are set.
-# Schedules removed on 22 Nov 2026 (no scheduled run ever had its secrets); the scheduled
-# Claude session in ops/OPERATOR.md does this work now. Manual runs still work.
+# Schedules removed on 22 Nov 2026 (no scheduled run ever had its secrets). James switched
+# the team off on 22 Dec 2026; the only job is ops/OPERATOR.md. Manual runs still work.
 name: Autopilot executors
 
 on:

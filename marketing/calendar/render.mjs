@@ -2,8 +2,8 @@
 // Renders calendar pages. No account, key or GPU needed.
 //   node marketing/calendar/render.mjs image 2026-12-28 [2026-12-29 ...]   -> out/<date>.jpg  (1080x1350)
 //   node marketing/calendar/render.mjs video 2027-01-01 [...]              -> out/<date>.mp4  (1080x1920, 8 s)
-//   ... image all        every day in days.json that has no file yet
-// Options: --out <dir>  --force
+//   ... image all --out marketing/calendar/library        every day in days.json that has no file yet
+// Options: --out <dir>  --force. The library is what gets posted: Buffer fetches it from `main`.
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync, rmSync, mkdtempSync } from "node:fs"
 import { spawn } from "node:child_process"
 import { tmpdir } from "node:os"
@@ -30,10 +30,9 @@ const picks = (wanted[0] === "all" ? days : wanted.map((d) => days.find((x) => x
   .filter((d) => force || !existsSync(path.join(OUT, `${d.date}.${kind === "image" ? "jpg" : "mp4"}`)))
 mkdirSync(OUT, { recursive: true })
 
-const browser = await playwright().chromium.launch()
 const tmp = mkdtempSync(path.join(tmpdir(), "hbcal-"))
 const layout = kind
-async function open(day) {
+async function open(browser, day) {
   const page = await browser.newPage({ viewport: { width: 1080, height: layout === "video" ? 1920 : 1350 } })
   const file = path.join(tmp, `${day.date}.html`)
   writeFileSync(file, html({ day, prev: days[days.indexOf(day) - 1] ?? days[days.indexOf(day) + 1], layout, fonts: FONTS, assets: path.join(HERE, "assets") }))
@@ -42,8 +41,8 @@ async function open(day) {
   return page
 }
 
-async function one(day) {
-  const page = await open(day)
+async function one(browser, day) {
+  const page = await open(browser, day)
   const target = path.join(OUT, `${day.date}.${kind === "image" ? "jpg" : "mp4"}`)
   // A line that does not fit is a mistake in days.json, not something to ship.
   const tall = await page.evaluate(() => {
@@ -57,7 +56,7 @@ async function one(day) {
     const wav = path.join(tmp, `${day.date}.wav`)
     writeFileSync(wav, soundtrack(SECONDS, day.mark ? 1 : 0))
     const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-r", String(FPS), "-i", "-", "-i", wav,
-      "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", `${target}.part.mp4`], { stdio: ["pipe", "inherit", "inherit"] })
+      "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", `${target}.part.mp4`], { stdio: ["pipe", "inherit", "inherit"] })
     let last = null
     for (let i = 0; i < FPS * SECONDS; i++) {
       const t = i / FPS
@@ -76,6 +75,10 @@ async function one(day) {
 }
 
 const queue = [...picks]
-await Promise.all(Array.from({ length: Math.min(4, queue.length) }, async () => { while (queue.length) await one(queue.shift()) }))
-await browser.close()
+// A browser each, because the pages of one browser are all drawn by a single process.
+await Promise.all(Array.from({ length: Math.min(4, queue.length) }, async () => {
+  const browser = await playwright().chromium.launch()
+  while (queue.length) await one(browser, queue.shift())
+  await browser.close()
+}))
 rmSync(tmp, { recursive: true, force: true })

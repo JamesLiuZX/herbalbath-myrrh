@@ -1,6 +1,6 @@
 # HerbalBath on Facebook
 
-> **Since 23 Dec 2026 posts go out through Buffer**, together with the daily calendar (`marketing/queue.mjs`, `ops/OPERATOR.md`). The Graph API script in section 3 is the fallback. Both hold any post that names or links to the product until an HSA advertising permit is recorded.
+> **Since 23 Dec 2026 posts go out through Buffer**, together with the daily calendar (`marketing/queue.mjs`, `ops/OPERATOR.md`). The Graph API script in section 3 is the fallback. Both hold any post that names or links to the product unless HSA has approved that very post. The Page exists already, probably as "HerbalBath SG", so section 1 is only for checking its settings.
 
 Setup steps and copy for the HerbalBath Facebook Page, the posts written ahead, and a script that can schedule them.
 
@@ -24,8 +24,8 @@ Meta requires a real person's Facebook account behind every Page, so this step i
 6. **Profile picture:** `public/images/logo.png` (512×512). Facebook crops it to a circle; check that nothing important is cut off.
 7. **Cover photo:** generate one in Kino (Image tool, 16:9) with the prompt below. Facebook crops covers differently on phones and computers, so keep the subject in the middle.
    > A wide, sunlit Singapore park connector in the morning, an elderly Chinese couple walking together under rain trees, a younger family member a few steps behind them, soft greens and warm cream tones, open sky on the left, photorealistic, no text
-8. **Contact details:** WhatsApp `8426 1225` (Settings → Linked accounts → WhatsApp), service area Singapore. Leave the website empty until an HSA advertising permit is recorded, because it sells the oil. No street address: it's an online shop.
-9. **Action button:** *Send WhatsApp message*. Not *Shop now*, until the permit is recorded.
+8. **Contact details:** WhatsApp `8426 1225` (Settings → Linked accounts → WhatsApp), service area Singapore. Leave the website empty, because it sells the oil and a link to it is an advertisement. No street address: it's an online shop.
+9. **Action button:** *Send WhatsApp message*. Not *Shop now*.
 10. **Welcome post:** post this and pin it (⋯ → Pin to top):
     > 欢迎来到 HerbalBath SG！🌿
     > 这里会分享新加坡乐龄生活的实用资讯：居家安全、乐龄活动、照顾长辈、节日习俗，还有每天一张草本沐日历。
@@ -72,7 +72,7 @@ Reply within a day. Never give medical advice in a comment. Some replies you can
 - **A health question:** 谢谢您的留言🙏 每个人的情况不一样。如果疼痛持续或加重，或者有红肿、发烧，请尽快看医生。
 - **How to order:** 谢谢支持！请WhatsApp 8426 1225，我们帮您安排。
 - **A complaint:** 很抱歉让您有不好的体验。请WhatsApp 8426 1225告诉我们详情，我们会尽快处理。
-- **"Is this a scam?":** HerbalBath 不会私信要求您安装应用程序，也不会索取Singpass或银行登录资料。下单只需 herbalbathsg.com 或 WhatsApp 8426 1225。有疑问也可以打ScamShield热线1799。
+- **"Is this a scam?":** HerbalBath 不会私信要求您安装应用程序，也不会索取Singpass或银行登录资料。我们的号码是 WhatsApp 8426 1225。有疑问也可以打ScamShield热线1799。
 
 Report copycat Pages that use the HerbalBath name or photos to Facebook (⋯ → Find support or report).
 
@@ -84,4 +84,4 @@ Boosted posts and ads go through Meta's ad review. Health-related ads get reject
 - promise an effect;
 - show before-and-after.
 
-The posts here are written to avoid all three, so they're safe to boost. For video ads, the Kino ad studio checks the same rules. Close-ups of the bottle can still be rejected, because the label says "Rapid Pain Relief" and "Rheumatic Pain" (SEO.md, decision 7).
+**A boosted post is an advertisement.** Boost nothing that names, shows or links to the oil without an HSA permit for that very post. The posts that `marketing/queue.mjs` lists as ready avoid all of this.

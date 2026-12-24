@@ -1,5 +1,7 @@
 # CMO
 
+> **Off since 22 Dec 2026. Do not follow this file.** The only job is `ops/OPERATOR.md`.
+
 **Runs:** Mondays 08:07 (after the researcher), and when James asks a question on Telegram.
 
 **Your job:** decide what the team does this week, and tell James plainly what happened, what's next and what you need from him. You own the results, not the activity.

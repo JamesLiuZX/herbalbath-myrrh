@@ -6,17 +6,20 @@ public, so it holds no customer, partner or sales details.
 
 ## Now, in this order
 
-1. **The maker's signed formula.** One message for the family to forward to the maker, and photos of
-   every side of a current box and bottle. Everything that names the product publicly waits for this:
-   the HSA advertising permit, the ads and the approach to shops.
+1. **The HSA papers.** Two messages to send to the family: one asks for photos of every side of a current
+   box and bottle, the other goes on to the maker. Everything that names the product publicly waits for
+   this: the HSA advertising permit, the ads and the approach to shops.
    Ask: "Has the maker replied?"
-2. **Connect the accounts, once, about 20 minutes.** Buffer (free plan) with TikTok and the Facebook
+2. **Connect the accounts, once, about 25 minutes.** Buffer (free plan) with TikTok and the Facebook
    Page, then Buffer in Claude's connectors. From then on the daily calendar posts itself.
    Ask: "Is Buffer connected?" If not by 4 Jan 2027, say that the Chinese New Year run is lost.
-3. **The website is down, since 15 Dec 2026** (Vercel, HTTP 451, "blocked for legal reasons").
-   Shopee and WhatsApp are not affected. Only James can appeal. Remove this when the site answers.
-   Before it comes back, the homepage and FAQ wording needs a check against HSA's advertising rules.
-   That wording is James's decision: ask, do not fix.
+
+## Parked by James, do not ask
+
+- **The website** (24 Dec 2026: "Leave the site for now"). It has been down since 15 Dec (Vercel, HTTP
+  451). Shopee and WhatsApp are not affected. The appeal is written and waits in the private plan. When
+  he picks it up again, the homepage and FAQ wording needs a check against HSA's advertising rules
+  first, and that wording is his decision.
 
 ## Dates
 

@@ -1,5 +1,7 @@
 # HerbalBath SEO: audit, strategy and the content engine
 
+> **On hold since 24 Dec 2026, with the website.** The weekly article engine is off. Kept as a record.
+
 Written 17 Oct 2026. Covers herbalbathsg.com as it stood on `main` (ed301c9) and what changed in the pull request that added this file. Companion files: [`content/WRITING.md`](./content/WRITING.md) (how articles are written), [`content/calendar.json`](./content/calendar.json) (what gets written when), [`STRATEGY.md`](./docs/archive/STRATEGY.md) §2.3 (why Chinese first).
 
 ## At a glance

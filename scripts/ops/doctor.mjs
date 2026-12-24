@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The operator's health check (ops/OPERATOR.md, "Every run", step 4): which
+// The health check behind ops/status/heartbeat.json: which
 // engines are live, how far ahead the content runs, what is queued, and how
 // old the heartbeat is. It prints counts and dates only, so its output can go
 // straight into ops/status/heartbeat.json.

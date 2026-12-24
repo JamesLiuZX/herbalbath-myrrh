@@ -2,7 +2,7 @@
 
 HerbalBath (草本沐), herbalbathsg.com: the Singapore storefront and the marketing system behind it. Next.js with pnpm. The plan and its numbers are in one place, `herbalbath/README.md` in the private `JamesLiuZX/command` repo; what is waiting on James is in `REMINDERS.md`. Older plans are in `docs/archive/` and are not current. Do not write another plan or strategy document: James has asked for things that run, not for next steps.
 
-The marketing is one small scheduled Claude session. Its runbook, and what it may and may not do unattended, is `ops/OPERATOR.md`. HSA needs a permit for every public advertisement of a medicated oil, with or without a health claim, so nothing that names, shows or links to the oil is posted until `adPermit` in `content/promotions.json` is filled in (`marketing/queue.mjs` enforces it). Prices and dated promotions have one source, `content/promotions.json`; only James changes a price.
+The marketing is one small scheduled Claude session. Its runbook, and what it may and may not do unattended, is `ops/OPERATOR.md`. HSA needs a permit for every public advertisement of a medicated oil, with or without a health claim, and gives it for one finished advertisement at a time, so nothing that names, shows or links to the oil is posted unless `adPermit` in `content/promotions.json` lists that very post (`marketing/queue.mjs` enforces it). Prices and dated promotions have one source, `content/promotions.json`; only James changes a price.
 
 This is a live revenue site for a 55+ audience. Take care with the homepage and the `/pay` path.
 

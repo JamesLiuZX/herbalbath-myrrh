@@ -2,7 +2,7 @@
 
 The single source of truth for every Autopilot agent (and for anyone writing about HerbalBath). Agents read this file at the start of every run. **If a fact isn't here, an agent doesn't state it.** Each fact says where it comes from; anything marked **unconfirmed** is never stated as fact in public copy.
 
-Last reviewed: 23 Dec 2026. To change a fact, edit this file. The operator (ops/OPERATOR.md) follows it from its next run.
+Last reviewed: 24 Dec 2026. To change a fact, edit this file. The operator (ops/OPERATOR.md) follows it from its next run.
 
 ## The company
 
@@ -18,7 +18,7 @@ From the current packaging (Shopee listing images, Oct 2026):
 - **Name on the box:** **Myrrh Herbal Energy Oil**, Chinese **没药草本能量油**. 55 ml.
 - **Look:** a red-and-gold box with a gold teardrop logo (草本沐 HERBAL BATH) and a photo of myrrh resin. Inside is an amber glass bottle with a tall gold cap and a gold-on-maroon label (MYRRH HERBAL ENERGY OIL, 没药草本能量油, 55ml).
 - **Box text:** "SOOTHES: Muscle Strain · Joint Discomfort · Sore Knee & Heels · Lower Back Tension · Stiff Neck & Shoulder". That's packaging wording; our own copy doesn't repeat it as a claim (see Claims).
-- **Ingredients we can name:** the ingredient artwork for the 55 ml bottle (Drive, Jan 2026) lists fifteen: olive fruit oil 橄榄果油, myrrh 没药, frankincense 乳香, safflower 红花, angelica root 当归根, chuanxiong rhizome 川芎, ginger root 姜根, thyme 麝香草, peppermint 薄荷, dragon's blood 麒麟竭, rhodiola 红景天, atractylodes root 白术根, baikal skullcap 黄芩, notoginseng root 三七根, lithospermum root 紫草根. The box lists a different set and says 18. **Until the maker's signed formula settles it, do not state a number of herbs or a base oil in new copy.** Name an ingredient only as an ingredient; never say what it does.
+- **Ingredients we can name:** the ingredient artwork for the 55 ml bottle (Drive, Jan 2026) lists fifteen: olive fruit oil 橄榄果油, myrrh 没药, frankincense 乳香, safflower 红花, angelica root 当归根, chuanxiong rhizome 川芎, ginger root 姜根, thyme 麝香草, peppermint 薄荷, dragon's blood 麒麟竭, rhodiola 红景天, atractylodes root 白术根, baikal skullcap 黄芩, notoginseng root 三七根, lithospermum root 紫草根. **Do not state a number of herbs or a base oil in new copy.** Name an ingredient only as an ingredient; never say what it does.
 - **Sensation:** a warm feeling within about 10 seconds (approved claim: 10秒感受温热). The Shopee listing calls it a strong heat sensation (热感强烈).
 - **Made:** the ad creative carries a "Formulated in Singapore / Singapore brand" seal. Safe to say 新加坡品牌 / a Singapore brand.
 
@@ -36,7 +36,7 @@ The 55 ml box artwork (Drive, Dec 2025) gives the directions: 按压几滴，涂
 
 These come from `content/promotions.json`, which is authoritative (`app/lib/growth-config.ts` reads it). If the two ever disagree, that file wins. Only James changes a price.
 
-**How we word prices and offers (HSA, 22 Nov 2026).** HSA's rules for advertising medicated oils ban "free", "complimentary", "get a gift", trial wording and any offer of a refund, and treat discounts and multi-pack offers as sales promotions that need a permit. So: state set prices (4瓶装 S$117), say delivery is included (包邮), and never write 买3送1, 免费, 赠送, 试用, 退款, "was S$49", "save 25%", free, gift with purchase or money-back. `content/rules.json` (`promoTerms`) enforces this next to the product. Describing the product as a gift for someone (送给爸妈的礼物) is fine: that is not a gift with purchase.
+**How we word prices and offers (HSA, 22 Nov 2026).** HSA's rules for advertising medicated oils ban "free", "complimentary", "get a gift", trial wording and any offer of a refund, and treat discounts and multi-pack offers as sales promotions that need a permit. So: a post that states the price (S$39) needs its own advertising permit, like any other post about the oil; leave the set of 4 out of new copy until a sales-promotion permit is recorded; say delivery is included (包邮); and never write 买3送1, 免费, 赠送, 试用, 退款, "was S$49", "save 25%", free, gift with purchase or money-back. `content/rules.json` (`promoTerms`) enforces this next to the product. Describing the product as a gift for someone (送给爸妈的礼物) is fine: that is not a gift with purchase.
 
 | | |
 |---|---|
@@ -70,10 +70,10 @@ The hard rules are in `content/rules.json`; `scripts/content/lib.mjs` (`claimPro
   - "since 2016 / 8 years".
 
   The site still shows them. SEO.md, decisions 1–4.
-- **Regulatory status (corrected 23 Dec 2026):** every public advertisement of a medicated oil needs an HSA permit first, **whether or not it makes a health claim**. A page or listing on the internet counts as an advertisement. This file used to say claim-free advertisements were exempt; HSA's page says that only about raw medicinal herbs, not oils and balms. So nothing that names, shows, prices or links to the oil is posted until `adPermit` in `content/promotions.json` is filled in, and `marketing/queue.mjs`, `add_post` and the Facebook scheduler all refuse it.
+- **Regulatory status (corrected 23 Dec 2026):** every public advertisement of a medicated oil needs an HSA permit first, **whether or not it makes a health claim**. A page or listing on the internet counts as an advertisement. This file used to say claim-free advertisements were exempt; HSA's page says that only about raw medicinal herbs, not oils and balms. So nothing that names, shows, prices or links to the oil is posted unless `adPermit` in `content/promotions.json` lists that very post, and `marketing/queue.mjs`, `add_post` and the Facebook scheduler all refuse it. A permit covers one finished advertisement, not the product: the next one needs its own.
   - Fees: S$222 for a still advertisement in its first year, S$331 for a video, S$222 more for a sales-promotion permit (needed for the set of 4 or any discount). About 14 working days. One year.
-  - Brand content is not held: the daily calendar, riddles, festivals and public information, with the name 草本沐 and the logo but no product, price or link to buy.
-  - Material sent only to businesses that sell such products is exempt. `/trade` is noindex for that reason.
+  - On our reading, not HSA's words, brand content needs no permit and is not held: the daily calendar, riddles, festivals and public information, with the name 草本沐 and the logo but no product, price or link to buy.
+  - Material sent only to businesses that sell such products is exempt. `/trade` is hidden from search engines but anyone can open it, so send trade papers by email instead.
   - The permit file and the draft advertisement are in the private store, `herbalbath/permit/`.
 
 ## Proof we can use
@@ -100,10 +100,9 @@ The hard rules are in `content/rules.json`; `scripts/content/lib.mjs` (`claimPro
 
 Agents must not guess these. Ask in the weekly report until they're answered, then update this file.
 
-1. Is the 55 ml Herbal Energy Oil applied as a spray, a roll-on or drops? Is the 60 ml spray discontinued?
+1. Is the 60 ml spray discontinued?
 2. Should the site switch its product name from 没药喷雾 to 没药草本能量油?
 3. Which customer number is true (15,000+ or 30,000+)? Is the 4.9-star rating backed by reviews? Was the brand founded in 2016?
-4. The maker's signed formula (private store, `herbalbath/permit/README.md`).
-5. Are Carousell, TikTok Shop and a Facebook store live?
-6. The 随身装 travel size and the 孝心礼盒 CNY gift box: ordered? Prices?
-7. Wholesale prices in growth-config: confirmed against landed cost?
+4. Are Carousell, TikTok Shop and a Facebook store live?
+5. The 随身装 travel size and the 孝心礼盒 CNY gift box: ordered? Prices?
+6. Wholesale prices in growth-config: confirmed against landed cost?

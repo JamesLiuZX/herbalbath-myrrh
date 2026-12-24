@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Sends the operator's approved trade emails through Resend (ops/OPERATOR.md,
-// "Every weekday, after the shift"). The outbox and leads live in the private
+// "What James authorised"). The outbox and leads live in the private
 // store (OPS_PRIVATE_DIR); this prints counts only.
 //
 //   node scripts/ops/send-outbox.mjs [--dry-run]

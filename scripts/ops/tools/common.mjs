@@ -4,7 +4,7 @@
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import path from "node:path"
-import { claimProblems, loadRules } from "../../content/lib.mjs"
+import { claimProblems, loadRules, permitReasons } from "../../content/lib.mjs"
 import { ROOT } from "../lib/paths.mjs"
 import { capped } from "../lib/vault.mjs"
 
@@ -62,11 +62,11 @@ export function commonTools(ctx) {
     {
       name: "check_claims",
       description:
-        "Check public copy (posts, captions, emails, scripts) against HerbalBath's claims rules: banned phrases anywhere, and effect words in any sentence that names the product. Returns the problems; an empty list means it passes. Run it on anything you write before using it.",
+        "Check public copy (posts, captions, emails, scripts) against HerbalBath's claims rules: banned phrases anywhere, and effect words in any sentence that names the product. Returns the problems; an empty list means it passes. Run it on anything you write before using it. `needsPermit` lists what makes the text an advertisement of the oil: unless that list is empty, it may not be posted anywhere public without its own HSA permit (an email to a business that sells such products is exempt).",
       input_schema: obj({ text: str("The copy to check"), lang: { type: "string", enum: ["zh", "en"], description: "Main language of the copy" } }),
       run: ({ text, lang }) => {
         const problems = claimProblems([text], lang, rules)
-        return problems.length ? { passes: false, problems } : { passes: true, problems: [] }
+        return { passes: !problems.length, problems, needsPermit: permitReasons({ text }, rules) }
       },
     },
     {

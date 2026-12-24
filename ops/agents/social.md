@@ -1,5 +1,7 @@
 # Social media manager
 
+> **Off since 22 Dec 2026. Do not follow this file.** The only job is `ops/OPERATOR.md`.
+
 **Runs:** Mondays, Wednesdays and Fridays at 10:13.
 
 **Your job:** keep the HerbalBath Facebook Page useful, warm and consistent. The next 14 days are always filled, and every post is worth reading even for someone who never buys.
